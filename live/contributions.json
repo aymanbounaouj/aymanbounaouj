@@ -3,34 +3,6 @@
   "total_contributions": 1208,
   "days": [
     {
-      "date": "2025-11-23",
-      "count": 0
-    },
-    {
-      "date": "2025-11-24",
-      "count": 0
-    },
-    {
-      "date": "2025-11-25",
-      "count": 0
-    },
-    {
-      "date": "2025-11-26",
-      "count": 0
-    },
-    {
-      "date": "2025-11-27",
-      "count": 0
-    },
-    {
-      "date": "2025-11-28",
-      "count": 0
-    },
-    {
-      "date": "2025-11-29",
-      "count": 0
-    },
-    {
       "date": "2025-11-30",
       "count": 0
     },
@@ -1485,8 +1457,12 @@
     {
       "date": "2026-11-28",
       "count": 2
+    },
+    {
+      "date": "2026-11-29",
+      "count": 0
     }
   ],
   "source": "github-graphql-contributionCalendar",
-  "fetched_at_utc": "2026-11-28T10:46:43+00:00"
+  "fetched_at_utc": "2026-11-29T00:47:35+00:00"
 }
