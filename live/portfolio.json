@@ -2,17 +2,17 @@
   "schema": 2,
   "source": "github-rest-public-repository-activity",
   "owner": "aymanbounaouj",
-  "generated_at_utc": "2026-11-30T23:36:53.601780+00:00",
-  "public_original_repository_count": 8,
+  "generated_at_utc": "2026-12-01T12:08:11.088565+00:00",
+  "public_original_repository_count": 9,
   "language_scope": "public-plus-private",
   "language_bytes": [
     [
-      "Python",
-      2320666
+      "PHP",
+      2438924
     ],
     [
-      "PHP",
-      2089943
+      "Python",
+      2320666
     ],
     [
       "Blade",
@@ -20,11 +20,11 @@
     ],
     [
       "JavaScript",
-      456275
+      463808
     ],
     [
       "CSS",
-      280084
+      302643
     ],
     [
       "PowerShell",
@@ -48,6 +48,10 @@
     ]
   ],
   "other_repositories": [
+    {
+      "name": "STUDYCLUB",
+      "url": "https://github.com/aymanbounaouj/STUDYCLUB"
+    },
     {
       "name": "ab-train-ticket-studio",
       "url": "https://github.com/aymanbounaouj/ab-train-ticket-studio"
@@ -76,6 +80,7 @@
       "name": "Playwright",
       "repositories": [
         "ab-train-ticket-studio",
+        "STUDYCLUB",
         "violetgate"
       ]
     },

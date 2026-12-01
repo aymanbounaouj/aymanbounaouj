@@ -23,6 +23,11 @@
       },
       {
         "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "languages"
+      },
+      {
+        "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": "languages"
       },
@@ -58,6 +63,18 @@
       }
     ],
     "Composer": [
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "composer.json",
+        "ref": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "composer.lock",
+        "ref": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
+      },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/gestion-vaccination",
@@ -117,6 +134,12 @@
         "repository": "aymanbounaouj/PC-Full-Check",
         "path": ".github/workflows/publish-v0.2.1-beta.yml",
         "ref": "7c40b984b85fbaf95bc22ca423c4061627eb1e6c"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": ".github/workflows/checks.yml",
+        "ref": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
       },
       {
         "scope": "public-owned",
@@ -209,6 +232,11 @@
       },
       {
         "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "languages"
+      },
+      {
+        "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": "languages"
       },
@@ -252,6 +280,12 @@
     "Node.js": [
       {
         "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "package.json",
+        "ref": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
+      },
+      {
+        "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": ".github/workflows/deploy-pages.yml",
         "ref": "cf9983538e935262d23c47990f3f71ab4f2b24c7"
@@ -281,6 +315,17 @@
       },
       {
         "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "composer.json",
+        "ref": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "languages"
+      },
+      {
+        "scope": "public-owned",
         "repository": "aymanbounaouj/gestion-vaccination",
         "path": "composer.json",
         "ref": "8d5f10283558de4ebe25dcc4cdf8d6fa939948c7"
@@ -305,6 +350,12 @@
     "PHPUnit": [
       {
         "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "composer.json",
+        "ref": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
+      },
+      {
+        "scope": "public-owned",
         "repository": "aymanbounaouj/gestion-vaccination",
         "path": "composer.json",
         "ref": "8d5f10283558de4ebe25dcc4cdf8d6fa939948c7"
@@ -317,6 +368,12 @@
       }
     ],
     "Playwright": [
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "package.json",
+        "ref": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
+      },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
@@ -439,6 +496,12 @@
       }
     ],
     "npm": [
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/STUDYCLUB",
+        "path": "package-lock.json",
+        "ref": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
+      },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",

@@ -2,9 +2,25 @@
   "schema": 1,
   "source": "github-rest-public-repository-activity",
   "owner": "aymanbounaouj",
-  "generated_at_utc": "2026-11-30T00:40:29.953723+00:00",
-  "public_repository_count": 15,
+  "generated_at_utc": "2026-12-01T12:08:19.317724+00:00",
+  "public_repository_count": 16,
   "recent_repositories": [
+    {
+      "name": "STUDYCLUB",
+      "url": "https://github.com/aymanbounaouj/STUDYCLUB",
+      "last_push": "2026-12-01T04:00:22+00:00",
+      "branch": "main",
+      "commit_sha": "41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7",
+      "commit_url": "https://github.com/aymanbounaouj/STUDYCLUB/commit/41dfc2e90cb32003dcfeda17eb5c63f44a4b91a7"
+    },
+    {
+      "name": "CheatSheetSeries",
+      "url": "https://github.com/aymanbounaouj/CheatSheetSeries",
+      "last_push": "2026-12-01T03:51:42+00:00",
+      "branch": "master",
+      "commit_sha": "9d41c054686e35fb56070b4b6271ae2829edea6a",
+      "commit_url": "https://github.com/aymanbounaouj/CheatSheetSeries/commit/9d41c054686e35fb56070b4b6271ae2829edea6a"
+    },
     {
       "name": "ab-train-ticket-studio",
       "url": "https://github.com/aymanbounaouj/ab-train-ticket-studio",
@@ -36,22 +52,6 @@
       "branch": "main",
       "commit_sha": "0c8cfed539824a3b00005b5d27e5fb4a4a5ce2c8",
       "commit_url": "https://github.com/aymanbounaouj/portfolio-ayman/commit/0c8cfed539824a3b00005b5d27e5fb4a4a5ce2c8"
-    },
-    {
-      "name": "ayman-calc",
-      "url": "https://github.com/aymanbounaouj/ayman-calc",
-      "last_push": "2026-11-27T07:49:42+00:00",
-      "branch": "main",
-      "commit_sha": "212d1fdda7118137d669ff6790b6b976ad01b5ac",
-      "commit_url": "https://github.com/aymanbounaouj/ayman-calc/commit/212d1fdda7118137d669ff6790b6b976ad01b5ac"
-    },
-    {
-      "name": "PC-Full-Check",
-      "url": "https://github.com/aymanbounaouj/PC-Full-Check",
-      "last_push": "2026-11-27T07:49:33+00:00",
-      "branch": "main",
-      "commit_sha": "7c40b984b85fbaf95bc22ca423c4061627eb1e6c",
-      "commit_url": "https://github.com/aymanbounaouj/PC-Full-Check/commit/7c40b984b85fbaf95bc22ca423c4061627eb1e6c"
     }
   ],
   "recent_events": [
