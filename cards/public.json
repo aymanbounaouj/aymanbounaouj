@@ -2,38 +2,38 @@
   "schema": 1,
   "username": "aymanbounaouj",
   "source": "github-rest-public-dashboard",
-  "fetched_at_utc": "2026-12-01T12:08:22+00:00",
-  "merged_public_prs": 67,
+  "fetched_at_utc": "2026-12-02T11:13:19+00:00",
+  "merged_public_prs": 75,
   "repositories": {
     "morocco2030": {
       "visibility": "public",
       "stars": 2,
       "forks": 0,
-      "pushed_at": "2026-11-27T07:50:13+00:00"
+      "pushed_at": "2026-12-02T08:51:09+00:00"
     },
     "ab-train-ticket-studio": {
       "visibility": "public",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-11-27T08:02:23+00:00"
+      "pushed_at": "2026-12-02T07:01:00+00:00"
     },
     "PC-Full-Check": {
       "visibility": "public",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-11-27T07:49:33+00:00"
+      "pushed_at": "2026-12-02T07:00:49+00:00"
     },
     "violetgate": {
       "visibility": "public",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-11-27T08:00:48+00:00"
+      "pushed_at": "2026-12-02T07:36:06+00:00"
     },
     "aymanbounaouj": {
       "visibility": "public",
       "stars": 2,
       "forks": 1,
-      "pushed_at": "2026-11-30T23:37:04+00:00"
+      "pushed_at": "2026-12-01T12:08:32+00:00"
     },
     "Understand-Anything": {
       "visibility": "public",

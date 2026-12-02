@@ -2,7 +2,7 @@
   "schema": 2,
   "source": "github-rest-public-repository-activity",
   "owner": "aymanbounaouj",
-  "generated_at_utc": "2026-12-01T12:08:11.088565+00:00",
+  "generated_at_utc": "2026-12-02T11:13:10.280827+00:00",
   "public_original_repository_count": 9,
   "language_scope": "public-plus-private",
   "language_bytes": [
@@ -49,16 +49,16 @@
   ],
   "other_repositories": [
     {
-      "name": "STUDYCLUB",
-      "url": "https://github.com/aymanbounaouj/STUDYCLUB"
+      "name": "portfolio-ayman",
+      "url": "https://github.com/aymanbounaouj/portfolio-ayman"
     },
     {
       "name": "ab-train-ticket-studio",
       "url": "https://github.com/aymanbounaouj/ab-train-ticket-studio"
     },
     {
-      "name": "portfolio-ayman",
-      "url": "https://github.com/aymanbounaouj/portfolio-ayman"
+      "name": "STUDYCLUB",
+      "url": "https://github.com/aymanbounaouj/STUDYCLUB"
     },
     {
       "name": "gestion-vaccination",

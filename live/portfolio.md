@@ -1,6 +1,6 @@
 # Verified Public Development Inventory
 
-Automatically generated from public GitHub sources at 2026-12-01T12:08 UTC.
+Automatically generated from public GitHub sources at 2026-12-02T11:13 UTC.
 Refreshed hourly (best effort), not a real-time counter.
 
 ## Programming Languages
@@ -31,9 +31,9 @@ Shares are based on detected bytes in this snapshot, not proficiency or authored
 
 ## Other Public Projects
 
-- [STUDYCLUB](https://github.com/aymanbounaouj/STUDYCLUB)
-- [ab-train-ticket-studio](https://github.com/aymanbounaouj/ab-train-ticket-studio)
 - [portfolio-ayman](https://github.com/aymanbounaouj/portfolio-ayman)
+- [ab-train-ticket-studio](https://github.com/aymanbounaouj/ab-train-ticket-studio)
+- [STUDYCLUB](https://github.com/aymanbounaouj/STUDYCLUB)
 - [gestion-vaccination](https://github.com/aymanbounaouj/gestion-vaccination)
 - [site-recettes](https://github.com/aymanbounaouj/site-recettes)
 

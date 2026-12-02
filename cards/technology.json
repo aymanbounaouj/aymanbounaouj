@@ -91,13 +91,13 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": "composer.json",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": "composer.lock",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       }
     ],
     "Docker": [
@@ -127,13 +127,13 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/PC-Full-Check",
         "path": ".github/workflows/ci.yml",
-        "ref": "7c40b984b85fbaf95bc22ca423c4061627eb1e6c"
+        "ref": "53dc816e1da1bab166df0c347411f33dd3ac6275"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/PC-Full-Check",
         "path": ".github/workflows/publish-v0.2.1-beta.yml",
-        "ref": "7c40b984b85fbaf95bc22ca423c4061627eb1e6c"
+        "ref": "53dc816e1da1bab166df0c347411f33dd3ac6275"
       },
       {
         "scope": "public-owned",
@@ -145,7 +145,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": ".github/workflows/deploy-pages.yml",
-        "ref": "cf9983538e935262d23c47990f3f71ab4f2b24c7"
+        "ref": "293363861d87b5257a069e3459e67c41ebf4ae1e"
       },
       {
         "scope": "public-owned",
@@ -181,19 +181,19 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": ".github/workflows/ci.yml",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": ".github/workflows/codeql.yml",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/violetgate",
         "path": ".github/workflows/quality.yml",
-        "ref": "a127871f88339ab0523c46c990fbf8127ee6a401"
+        "ref": "82799ed5984bdbe2f584ce56e08331a2380bae80"
       }
     ],
     "HTML": [
@@ -266,7 +266,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": "composer.json",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       }
     ],
     "MySQL": [
@@ -274,7 +274,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": ".env.example",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       }
     ],
     "Node.js": [
@@ -288,25 +288,25 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": ".github/workflows/deploy-pages.yml",
-        "ref": "cf9983538e935262d23c47990f3f71ab4f2b24c7"
+        "ref": "293363861d87b5257a069e3459e67c41ebf4ae1e"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": ".github/workflows/ci.yml",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/violetgate",
         "path": ".github/workflows/quality.yml",
-        "ref": "a127871f88339ab0523c46c990fbf8127ee6a401"
+        "ref": "82799ed5984bdbe2f584ce56e08331a2380bae80"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/violetgate",
         "path": "package.json",
-        "ref": "a127871f88339ab0523c46c990fbf8127ee6a401"
+        "ref": "82799ed5984bdbe2f584ce56e08331a2380bae80"
       }
     ],
     "PHP": [
@@ -339,7 +339,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": "composer.json",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       },
       {
         "scope": "public-owned",
@@ -364,7 +364,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": "composer.json",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       }
     ],
     "Playwright": [
@@ -378,13 +378,13 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": "package.json",
-        "ref": "cf9983538e935262d23c47990f3f71ab4f2b24c7"
+        "ref": "293363861d87b5257a069e3459e67c41ebf4ae1e"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/violetgate",
         "path": "package.json",
-        "ref": "a127871f88339ab0523c46c990fbf8127ee6a401"
+        "ref": "82799ed5984bdbe2f584ce56e08331a2380bae80"
       }
     ],
     "PowerShell": [
@@ -402,7 +402,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": "package.json",
-        "ref": "cf9983538e935262d23c47990f3f71ab4f2b24c7"
+        "ref": "293363861d87b5257a069e3459e67c41ebf4ae1e"
       }
     ],
     "Python": [
@@ -429,7 +429,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": "package.json",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       },
       {
         "scope": "verified-external",
@@ -463,13 +463,13 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": "package.json",
-        "ref": "cf9983538e935262d23c47990f3f71ab4f2b24c7"
+        "ref": "293363861d87b5257a069e3459e67c41ebf4ae1e"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": "package.json",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       },
       {
         "scope": "verified-external",
@@ -506,19 +506,19 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": "package-lock.json",
-        "ref": "cf9983538e935262d23c47990f3f71ab4f2b24c7"
+        "ref": "293363861d87b5257a069e3459e67c41ebf4ae1e"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/morocco2030",
         "path": "package-lock.json",
-        "ref": "a5e0cf091d1f43bfb69d6a16fd1832f5e08951da"
+        "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/violetgate",
         "path": "package-lock.json",
-        "ref": "a127871f88339ab0523c46c990fbf8127ee6a401"
+        "ref": "82799ed5984bdbe2f584ce56e08331a2380bae80"
       }
     ],
     "pnpm": [
