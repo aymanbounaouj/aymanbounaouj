@@ -164,11 +164,6 @@ GRID_MARK_SIZES = {
     "Vite": (39, 39), "Node.js": (38, 40), "Composer": (39, 42),
     "pnpm": (33, 33), "GitHub Actions": (37, 37), "PowerShell": (40, 35),
 }
-EXTERNAL_COPY = (
-    ("Egonex-AI / Understand-Anything", "Apply dashboard filters to the structural code graph."),
-    ("OWASP / Cheat Sheet Series", "Grouped legacy browser XSS vectors."),
-    ("php / doc-en", "Clarify the distinction between Error and Exception."),
-)
 HEADERS = {
     "featured": ("Featured Projects", "Selected public software", "rocket"),
     "opensource": ("Open Source & Verified Contributions", "Upstream GitHub work", "branch"),
@@ -835,11 +830,22 @@ def heading_card(key: str, *, compact=False) -> Card:
 
 
 def collaboration(index: int, status: str, *, compact=False) -> Card:
-    title, copy = EXTERNAL_COPY[index]
-    _, kind, number = CONTRIBUTIONS[index]
+    record = CONTRIBUTIONS[index]
+    title, copy = record.title, record.description
+    kind, number = record.kind, record.number
     label = ("Issue" if kind == "issue" else "PR") + f" #{number}"
     w, h = (680, 112) if compact else (WIDTH, 63)
     card = Card(w, h, f"{title}, {label}, {status}", copy)
+    # Retain current typography, clipping only long future labels with ellipses.
+    available = w - 86 if compact else w - 354
+    title_size, copy_size = (22, 19) if compact else (18, 15)
+    def fit(value, size, weight=400):
+        if text_width(value, size, weight) <= available:
+            return value
+        while value and text_width(value + "...", size, weight) > available:
+            value = value[:-1]
+        return value.rstrip() + "..."
+    label_size = min(16, 111 / max(text_width(label, 1, 600), 1))
     fill, fg = {
         "Merged": ("#15382f", "#a6e9c9"), "Open": ("#31234b", "#dec5ff"),
         "Closed": ("#3a293c", "#e4bae1"), "Draft": ("#292638", "#d8cce5"),
@@ -847,11 +853,11 @@ def collaboration(index: int, status: str, *, compact=False) -> Card:
     card.parts.extend((
         panel(0, 0, w, h, 12), box(16, 12, 40, 38, "#1b1c2c", BORDER, 8),
         glyph("chat" if kind == "issue" else "merge", 25, 20, 22),
-        card.text(73, 28 if not compact else 34, title, 18 if not compact else 22, weight=600, fill="#d5bdff"),
-        card.text(73, 49 if not compact else 61, copy, 15 if not compact else 19, fill=COPY),
+        card.text(73, 28 if not compact else 34, fit(title, title_size, 600), title_size, weight=600, fill="#d5bdff"),
+        card.text(73, 49 if not compact else 61, fit(copy, copy_size), copy_size, fill=COPY),
         box(w - 269, 17 if not compact else 76, 96, 28, fill, radius=9),
         card.text(w - 221, 36 if not compact else 95, status, 15, weight=600, fill=fg, anchor="middle"),
-        card.text(w - 50, 36 if not compact else 96, label, 16, weight=600, anchor="end"),
+        card.text(w - 50, 36 if not compact else 96, label, label_size, weight=600, anchor="end"),
         glyph("arrow", w - 39, 22 if not compact else 82, 18),
     ))
     return card
@@ -906,7 +912,7 @@ def artworks(stats: dict, public: dict, technology_evidence: dict | None) -> dic
             files["heading-" + key + suffix] = heading_card(key, compact=compact)
         for index, record in enumerate(CONTRIBUTIONS):
             url = contribution_url(record)
-            files[f"contribution-{record[2]}{suffix}"] = collaboration(
+            files[f"{record.card_name}{suffix}"] = collaboration(
                 index, public["contributions"][url], compact=compact)
     for index, name in enumerate(tuple(PROJECTS)[:3]):
         files["project-" + name.lower()] = feature(name, index)
@@ -975,9 +981,8 @@ def profile_markup(*, local: dict[str, str] | None = None, technology_evidence: 
                                  255, href=repo_url(name)))
 
     highlights = []
-    for index, record in enumerate(CONTRIBUTIONS):
-        title, copy = EXTERNAL_COPY[index]
-        highlights.append(img(f"contribution-{record[2]}", f"{title} #{record[2]}. {copy}",
+    for record in CONTRIBUTIONS:
+        highlights.append(img(record.card_name, f"{record.title} #{record.number}. {record.description}",
                               mobile=True, href=contribution_url(record)))
 
     tiles = [img(f"building-{name.lower()}", f"{label}. Public GitHub repository.", 255,

@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import dashboard_data as data
+import featured_contributions as featured
 import dashboard_technology as technology
 import render_svg_cards as render
 
@@ -93,11 +94,11 @@ class SnapshotTests(unittest.TestCase):
                 data.validate(broken)
 
     def test_merge_status_requires_github_confirmation(self):
-        record = data.CONTRIBUTIONS[0]
-        repo, _, number = record
+        record = featured.Contribution("example/upstream", "pull", 794, None, "Example", "Verified change.")
+        repo, number = record.repository, record.number
         repo_data = {"full_name": repo, "private": False, "visibility": "public"}
         pr = {"number": number, "user": {"login": data.OWNER}, "state": "open", "merged": False,
-              "base": {"repo": {"private": False}}, "merged_at": None}
+              "base": {"repo": {"private": False, "full_name": repo}}, "merged_at": None}
 
         def fetch(url):
             return pr if "/pulls/" in url else repo_data
@@ -117,17 +118,18 @@ class SnapshotTests(unittest.TestCase):
             data.contribution_status(fetch, record)
 
     def test_selected_contributions_preserve_owner_order_and_direct_urls(self):
-        expected = (
-            "https://github.com/Egonex-AI/Understand-Anything/pull/794",
-            "https://github.com/OWASP/CheatSheetSeries/pull/3070",
-            "https://github.com/php/doc-en/pull/5930",
-        )
+        expected = tuple(record.url for record in featured.load())
         self.assertEqual(tuple(data.contribution_url(record) for record in data.CONTRIBUTIONS), expected)
         markup = render.profile_markup(live_technology=True)
         self.assertEqual(sorted(expected, key=markup.index), list(expected))
-        self.assertIn("contribution-3070.svg", markup)
-        self.assertIn("contribution-3070-mobile.svg", markup)
-        self.assertNotIn("contribution-2792.svg", markup)
+        for record in data.CONTRIBUTIONS:
+            self.assertIn(record.card_name + ".svg", markup)
+            self.assertIn(record.card_name + "-mobile.svg", markup)
+        # Future user edits must not require changing a hard-coded test list.
+        reversed_items = tuple(reversed(data.CONTRIBUTIONS))
+        with patch.object(render, "CONTRIBUTIONS", reversed_items):
+            updated = render.profile_markup(live_technology=True)
+        self.assertEqual(sorted(expected, key=updated.index), list(reversed(expected)))
 
     def test_failed_api_request_preserves_existing_snapshot(self):
         with tempfile.TemporaryDirectory() as directory:

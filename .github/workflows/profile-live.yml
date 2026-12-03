@@ -10,6 +10,8 @@ on:
       - 'scripts/live_*.py'
       - 'scripts/tech_icon_paths.json'
       - 'scripts/dashboard_data.py'
+      - 'scripts/featured_contributions.py'
+      - 'data/featured-contributions.json'
       - 'scripts/dashboard_technology.py'
       - 'scripts/technology_detection.py'
       - 'scripts/engineering.py'

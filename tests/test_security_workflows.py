@@ -75,6 +75,26 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertLess(mask, push)
         self.assertNotIn("set -x", content)
 
+    def test_featured_selection_preparer_has_owner_and_review_branch_gates(self):
+        workflow = (WORKFLOWS / "prepare-featured-contributions.yml").read_text(encoding="utf-8")
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("github.actor == 'aymanbounaouj'", workflow)
+        self.assertIn("github.triggering_actor == 'aymanbounaouj'", workflow)
+        self.assertIn('git merge-base --is-ancestor "$GITHUB_SHA" "$head"', workflow)
+        self.assertIn('git diff --name-only --no-renames "$GITHUB_SHA" "$head"', workflow)
+        self.assertIn('= "data/featured-contributions.json"', workflow)
+        self.assertIn('= "100644"', workflow)
+        self.assertLess(workflow.index('git diff --name-only'), workflow.index('git switch --detach'))
+        self.assertIn('push origin "HEAD:refs/heads/$REVIEW_BRANCH"', workflow)
+        self.assertIn('echo "::add-mask::$basic"', workflow)
+        self.assertIn('gh workflow run security-ci.yml', workflow)
+        self.assertIn('gh workflow run codeql.yml', workflow)
+        self.assertNotIn("PRIVATE_LANGUAGE_TOKEN", workflow)
+        self.assertNotIn("pull_request_target:", workflow)
+        self.assertNotIn("pull-requests: write", workflow)
+        self.assertNotIn("git push --force", workflow)
+        self.assertNotIn("gh pr merge", workflow)
+
     def test_publication_never_pushes_main_directly(self):
         content = (WORKFLOWS / "profile-refresh.yml").read_text(encoding="utf-8")
         self.assertIn('git push -u origin "${review_branch}"', content)
