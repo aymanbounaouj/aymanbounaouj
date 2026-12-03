@@ -2,17 +2,17 @@
   "schema": 2,
   "source": "github-rest-public-repository-activity",
   "owner": "aymanbounaouj",
-  "generated_at_utc": "2026-12-03T11:33:32.251425+00:00",
+  "generated_at_utc": "2026-12-03T13:45:41.847065+00:00",
   "public_original_repository_count": 9,
   "language_scope": "public-plus-private",
   "language_bytes": [
     [
-      "PHP",
-      2438924
+      "Python",
+      2502825
     ],
     [
-      "Python",
-      2320666
+      "PHP",
+      2438924
     ],
     [
       "Blade",
