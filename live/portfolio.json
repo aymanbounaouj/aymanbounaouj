@@ -2,7 +2,7 @@
   "schema": 2,
   "source": "github-rest-public-repository-activity",
   "owner": "aymanbounaouj",
-  "generated_at_utc": "2026-12-02T11:13:10.280827+00:00",
+  "generated_at_utc": "2026-12-03T10:58:08.450533+00:00",
   "public_original_repository_count": 9,
   "language_scope": "public-plus-private",
   "language_bytes": [
@@ -99,6 +99,12 @@
     }
   ],
   "verified_collaborations": [
+    {
+      "name": "OWASP/CheatSheetSeries",
+      "number": 3070,
+      "url": "https://github.com/OWASP/CheatSheetSeries/pull/3070",
+      "merged_at": "2026-12-02T22:12:07+00:00"
+    },
     {
       "name": "php/doc-en",
       "number": 5930,
