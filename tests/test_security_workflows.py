@@ -10,6 +10,14 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 
 
 class WorkflowSecurityTests(unittest.TestCase):
+    def test_featured_preparer_uses_yaml_safe_install_command_and_ci_parser(self):
+        workflow = (WORKFLOWS / "prepare-featured-contributions.yml").read_text(encoding="utf-8")
+        self.assertIn("        run: >-\n          python3 -m pip install", workflow)
+        self.assertNotRegex(workflow, r"(?m)^\s*run: [^\n]*--only-binary=:all:")
+        ci = (WORKFLOWS / "security-ci.yml").read_text(encoding="utf-8")
+        self.assertIn("Psych.parse_stream(File.read(path), filename: path)", ci)
+        self.assertIn(".github/workflows/*.yml", ci)
+
     def test_all_external_actions_use_immutable_commit_shas(self):
         found = 0
         for path in sorted(WORKFLOWS.glob("*.yml")):
