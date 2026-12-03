@@ -151,25 +151,31 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/aymanbounaouj",
         "path": ".github/workflows/codeql.yml",
-        "ref": "49e72b4f41843038e1fa26f47fe78d05e9a27c35"
+        "ref": "7b7a67ecd9b15962154ea42a177c154104f72934"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/aymanbounaouj",
+        "path": ".github/workflows/prepare-featured-contributions.yml",
+        "ref": "7b7a67ecd9b15962154ea42a177c154104f72934"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/aymanbounaouj",
         "path": ".github/workflows/profile-live.yml",
-        "ref": "49e72b4f41843038e1fa26f47fe78d05e9a27c35"
+        "ref": "7b7a67ecd9b15962154ea42a177c154104f72934"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/aymanbounaouj",
         "path": ".github/workflows/profile-refresh.yml",
-        "ref": "49e72b4f41843038e1fa26f47fe78d05e9a27c35"
+        "ref": "7b7a67ecd9b15962154ea42a177c154104f72934"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/aymanbounaouj",
         "path": ".github/workflows/security-ci.yml",
-        "ref": "49e72b4f41843038e1fa26f47fe78d05e9a27c35"
+        "ref": "7b7a67ecd9b15962154ea42a177c154104f72934"
       },
       {
         "scope": "public-owned",
