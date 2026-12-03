@@ -2,14 +2,14 @@
   "schema": 1,
   "contributions": [
     {
-      "url": "https://github.com/Egonex-AI/Understand-Anything/pull/794",
-      "title": "Egonex-AI / Understand-Anything",
-      "description": "Apply dashboard filters to the structural code graph."
-    },
-    {
       "url": "https://github.com/OWASP/CheatSheetSeries/pull/3070",
       "title": "OWASP / Cheat Sheet Series",
       "description": "Grouped legacy browser XSS vectors."
+    },
+    {
+      "url": "https://github.com/Egonex-AI/Understand-Anything/pull/794",
+      "title": "Egonex-AI / Understand-Anything",
+      "description": "Apply dashboard filters to the structural code graph."
     },
     {
       "url": "https://github.com/php/doc-en/pull/5930",
