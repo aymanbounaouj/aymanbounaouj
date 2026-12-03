@@ -1,0 +1,103 @@
+name: Prepare featured contributions
+
+on:
+  workflow_dispatch:
+    inputs:
+      review_branch:
+        description: Existing config-only review branch (selection/name)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-featured-contributions
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'aymanbounaouj/aymanbounaouj' && github.ref == 'refs/heads/main' && github.actor == 'aymanbounaouj' && github.triggering_actor == 'aymanbounaouj'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      head: ${{ steps.publish.outputs.head }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify config-only branch before using its contents
+        env:
+          REVIEW_BRANCH: ${{ inputs.review_branch }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEW_BRANCH" =~ ^selection/[A-Za-z0-9][A-Za-z0-9_-]{0,79}$ ]]
+          git check-ref-format "refs/heads/$REVIEW_BRANCH"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags origin refs/heads/main "refs/heads/$REVIEW_BRANCH"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          head="$(git ls-remote origin "refs/heads/$REVIEW_BRANCH" | cut -f1)"
+          [[ "$head" =~ ^[a-f0-9]{40}$ ]]
+          git cat-file -e "$head^{commit}"
+          git merge-base --is-ancestor "$GITHUB_SHA" "$head"
+          test "$(git diff --name-only --no-renames "$GITHUB_SHA" "$head")" = "data/featured-contributions.json"
+          test "$(git ls-tree "$head" -- data/featured-contributions.json | cut -d' ' -f1)" = "100644"
+          git switch --detach "$head"
+          test "$(git rev-parse HEAD)" = "$head"
+      - name: Install pinned renderer
+        run: python3 -m pip install --disable-pip-version-check --require-hashes --no-deps --only-binary=:all: -r requirements-dashboard.txt
+      - name: Verify public authorship and generate review files
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 scripts/prepare_featured_contributions.py
+          python3 -m unittest discover -s tests -v
+          python3 scripts/render_svg_cards.py --verify
+          python3 scripts/validate.py
+          git add -- README.md data/dashboard-public.json cards/*.svg
+          python3 scripts/check_public_surface.py
+      - name: Commit generated files to the existing review branch only
+        id: publish
+        env:
+          REVIEW_BRANCH: ${{ inputs.review_branch }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEW_BRANCH" =~ ^selection/[A-Za-z0-9][A-Za-z0-9_-]{0,79}$ ]]
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$REVIEW_BRANCH" | cut -f1)" = "$(git rev-parse HEAD)"
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore(profile): generate verified featured contribution selection'
+          fi
+          basic="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$basic"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $basic" push origin "HEAD:refs/heads/$REVIEW_BRANCH"
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  dispatch-checks:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Request existing checks for the prepared branch
+        env:
+          REVIEW_BRANCH: ${{ inputs.review_branch }}
+          EXPECTED_HEAD: ${{ needs.prepare.outputs.head }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEW_BRANCH" =~ ^selection/[A-Za-z0-9][A-Za-z0-9_-]{0,79}$ ]]
+          [[ "$EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$REVIEW_BRANCH" --jq .object.sha)" = "$EXPECTED_HEAD"
+          gh workflow run security-ci.yml --repo "$GITHUB_REPOSITORY" --ref "$REVIEW_BRANCH"
+          gh workflow run codeql.yml --repo "$GITHUB_REPOSITORY" --ref "$REVIEW_BRANCH"

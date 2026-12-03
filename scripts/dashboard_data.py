@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 
 from live_profile import API, OWNER, iso_utc, request_json
 from render_profile import analysis, validate_live_snapshot
+from featured_contributions import Contribution, load as load_featured
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "github-rest-public-dashboard"
@@ -19,12 +20,7 @@ REPOS = (
     "morocco2030", "ab-train-ticket-studio", "PC-Full-Check", "violetgate",
     OWNER, "Understand-Anything", "gestion-vaccination",
 )
-CONTRIBUTIONS = (
-    ("Egonex-AI/Understand-Anything", "pull", 794),
-    ("OWASP/CheatSheetSeries", "pull", 3070),
-    ("php/doc-en", "pull", 5930),
-)
-OWASP_COMMENT = 6633108162
+CONTRIBUTIONS = load_featured()
 MERGED_SEARCH = "is:pr is:merged is:public author:" + OWNER
 STATUSES = {"Merged", "Open", "Closed", "Draft"}
 
@@ -55,11 +51,8 @@ def count(value) -> int:
     return value
 
 
-def contribution_url(record: tuple[str, str, int]) -> str:
-    repo, kind, number = record
-    if kind == "issue":
-        return f"https://github.com/{repo}/issues/{number}#issuecomment-{OWASP_COMMENT}"
-    return f"https://github.com/{repo}/pull/{number}"
+def contribution_url(record: Contribution) -> str:
+    return record.url
 
 
 def public_repo(fetch, full_name: str) -> dict:
@@ -70,25 +63,30 @@ def public_repo(fetch, full_name: str) -> dict:
     return item
 
 
-def contribution_status(fetch, record: tuple[str, str, int]) -> str:
-    repo, kind, number = record
+def contribution_status(fetch, record: Contribution) -> str:
+    repo, kind, number = record.repository, record.kind, record.number
     public_repo(fetch, repo)
     if kind == "issue":
         issue = fetch(f"{API}/repos/{repo}/issues/{number}")
-        comment = fetch(f"{API}/repos/{repo}/issues/comments/{OWASP_COMMENT}")
-        if (issue.get("number") != number or issue.get("pull_request") is not None
-                or comment.get("id") != OWASP_COMMENT
-                or comment.get("issue_url", "").casefold() != f"{API}/repos/{repo}/issues/{number}".casefold()
-                or comment.get("user", {}).get("login", "").casefold() != OWNER):
-            raise ValueError("Could not verify the author's public issue comment")
+        if issue.get("number") != number or issue.get("pull_request") is not None:
+            raise ValueError("Could not verify the public issue")
+        if record.comment_id is not None:
+            comment = fetch(f"{API}/repos/{repo}/issues/comments/{record.comment_id}")
+            if (comment.get("id") != record.comment_id
+                    or comment.get("issue_url", "").casefold() != f"{API}/repos/{repo}/issues/{number}".casefold()
+                    or comment.get("user", {}).get("login", "").casefold() != OWNER.casefold()):
+                raise ValueError("Could not verify the author's public issue comment")
+        elif issue.get("user", {}).get("login", "").casefold() != OWNER.casefold():
+            raise ValueError("Could not verify the author's public issue")
         states = {"open": "Open", "closed": "Closed"}
         if issue.get("state") not in states:
             raise ValueError("Unexpected issue state")
         return states[issue["state"]]
     pr = fetch(f"{API}/repos/{repo}/pulls/{number}")
-    if (pr.get("number") != number or pr.get("user", {}).get("login", "").casefold() != OWNER
+    base = (pr.get("base") or {}).get("repo") or {}
+    if (pr.get("number") != number or pr.get("user", {}).get("login", "").casefold() != OWNER.casefold()
             or pr.get("state") not in {"open", "closed"} or type(pr.get("merged")) is not bool
-            or (pr.get("base") or {}).get("repo", {}).get("private") is not False):
+            or base.get("private") is not False or base.get("full_name", "").casefold() != repo.casefold()):
         raise ValueError("Could not verify the author's public pull request")
     if pr["merged"]:
         if pr["state"] != "closed":
@@ -164,7 +162,7 @@ def validate(data: dict, *, now: dt.datetime | None = None, fresh: bool = False)
     if not isinstance(statuses, dict) or statuses.keys() != {contribution_url(r) for r in CONTRIBUTIONS}:
         raise ValueError("Unexpected external contribution")
     for record in CONTRIBUTIONS:
-        allowed = {"Open", "Closed"} if record[1] == "issue" else STATUSES
+        allowed = {"Open", "Closed"} if record.kind == "issue" else STATUSES
         value = statuses[contribution_url(record)]
         if not isinstance(value, str) or value not in allowed:
             raise ValueError("Invalid external contribution status")
