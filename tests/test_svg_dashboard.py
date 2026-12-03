@@ -116,6 +116,19 @@ class SnapshotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             data.contribution_status(fetch, record)
 
+    def test_selected_contributions_preserve_owner_order_and_direct_urls(self):
+        expected = (
+            "https://github.com/Egonex-AI/Understand-Anything/pull/794",
+            "https://github.com/OWASP/CheatSheetSeries/pull/3070",
+            "https://github.com/php/doc-en/pull/5930",
+        )
+        self.assertEqual(tuple(data.contribution_url(record) for record in data.CONTRIBUTIONS), expected)
+        markup = render.profile_markup(live_technology=True)
+        self.assertEqual(sorted(expected, key=markup.index), list(expected))
+        self.assertIn("contribution-3070.svg", markup)
+        self.assertIn("contribution-3070-mobile.svg", markup)
+        self.assertNotIn("contribution-2792.svg", markup)
+
     def test_failed_api_request_preserves_existing_snapshot(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "public.json"

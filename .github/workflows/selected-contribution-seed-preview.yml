@@ -1,0 +1,44 @@
+name: Selected contribution seed preview (temporary)
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.pull_request.head.ref == 'feat/selected-owasp-contribution-3070-20261203' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Install pinned rendering dependency
+        run: python3 -m pip install --disable-pip-version-check --require-hashes --no-deps --only-binary=:all: -r requirements-dashboard.txt
+      - name: Generate verified public seed and matching artwork (no writes)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          destination="$RUNNER_TEMP/selected-seed"
+          mkdir -p "$destination"
+          python3 scripts/dashboard_data.py --output "$destination/public.json"
+          python3 scripts/render_svg_cards.py --public "$destination/public.json" --output "$destination/cards"
+          python3 scripts/render_svg_cards.py --verify --public "$destination/public.json" --output "$destination/cards"
+          python3 - "$destination" <<'PY'
+          import base64, pathlib, sys
+          sys.path.insert(0, "scripts")
+          from render_svg_cards import same_svg
+          dest = pathlib.Path(sys.argv[1])
+          paths = [(dest / "public.json", "data/dashboard-public.json")]
+          for p in sorted((dest / "cards").glob("*.svg")):
+              old = pathlib.Path("cards", p.name)
+              if not old.exists() or not same_svg(old.read_text(encoding="utf-8"), p.read_text(encoding="utf-8")):
+                  paths.append((p, "cards/" + p.name))
+          for path, name in paths:
+              payload = base64.b64encode(path.read_bytes()).decode("ascii")
+              for i in range(0, len(payload), 3000):
+                  print(f"SEED_EXPORT {name} {i // 3000} {payload[i:i+3000]}")
+          print("SEED_EXPORT_COMPLETE", len(paths))
+          PY
