@@ -49,7 +49,9 @@ jobs:
           git switch --detach "$head"
           test "$(git rev-parse HEAD)" = "$head"
       - name: Install pinned renderer
-        run: python3 -m pip install --disable-pip-version-check --require-hashes --no-deps --only-binary=:all: -r requirements-dashboard.txt
+        run: >-
+          python3 -m pip install --disable-pip-version-check --require-hashes --no-deps
+          --only-binary=:all: -r requirements-dashboard.txt
       - name: Verify public authorship and generate review files
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

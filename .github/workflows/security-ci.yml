@@ -22,6 +22,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Parse every Actions workflow as YAML
+        run: |
+          ruby -rpsych -e 'ARGV.each { |path| Psych.parse_stream(File.read(path), filename: path); puts "PASS: #{path}" }' .github/workflows/*.yml
       - name: Compile Python
         run: python3 -m compileall -q scripts tests
       - name: Install pinned dashboard test dependency
