@@ -21,7 +21,7 @@ REPOS = (
 )
 CONTRIBUTIONS = (
     ("Egonex-AI/Understand-Anything", "pull", 794),
-    ("OWASP/CheatSheetSeries", "issue", 2792),
+    ("OWASP/CheatSheetSeries", "pull", 3070),
     ("php/doc-en", "pull", 5930),
 )
 OWASP_COMMENT = 6633108162

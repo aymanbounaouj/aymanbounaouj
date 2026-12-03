@@ -166,7 +166,7 @@ GRID_MARK_SIZES = {
 }
 EXTERNAL_COPY = (
     ("Egonex-AI / Understand-Anything", "Apply dashboard filters to the structural code graph."),
-    ("OWASP / Cheat Sheet Series", "Contributed to the cheat-sheet revision discussion."),
+    ("OWASP / Cheat Sheet Series", "Grouped legacy browser XSS vectors."),
     ("php / doc-en", "Clarify the distinction between Error and Exception."),
 )
 HEADERS = {
