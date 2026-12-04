@@ -1,6 +1,6 @@
 # Verified Public Development Inventory
 
-Automatically generated from public GitHub sources at 2026-12-03T13:45 UTC.
+Automatically generated from public GitHub sources at 2026-12-04T08:40 UTC.
 Refreshed hourly (best effort), not a real-time counter.
 
 ## Programming Languages
@@ -11,12 +11,12 @@ Shares are based on detected bytes in this snapshot, not proficiency or authored
 
 | Language | Detected bytes | Share | Public code |
 | --- | ---: | ---: | --- |
-| Python | 2502825 | 31.2% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3APython&type=repositories); private portion not publicly verifiable |
-| PHP | 2438924 | 30.4% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3APHP&type=repositories); private portion not publicly verifiable |
-| Blade | 1918163 | 23.9% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3ABlade&type=repositories); private portion not publicly verifiable |
-| JavaScript | 463808 | 5.8% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3AJavaScript&type=repositories); private portion not publicly verifiable |
-| CSS | 302643 | 3.8% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3ACSS&type=repositories); private portion not publicly verifiable |
-| PowerShell | 216908 | 2.7% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3APowerShell&type=repositories); private portion not publicly verifiable |
+| Python | 2733401 | 33.1% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3APython&type=repositories); private portion not publicly verifiable |
+| PHP | 2438924 | 29.5% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3APHP&type=repositories); private portion not publicly verifiable |
+| Blade | 1918163 | 23.2% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3ABlade&type=repositories); private portion not publicly verifiable |
+| JavaScript | 463808 | 5.6% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3AJavaScript&type=repositories); private portion not publicly verifiable |
+| CSS | 302643 | 3.7% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3ACSS&type=repositories); private portion not publicly verifiable |
+| PowerShell | 216908 | 2.6% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3APowerShell&type=repositories); private portion not publicly verifiable |
 | HTML | 112539 | 1.4% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3AHTML&type=repositories); private portion not publicly verifiable |
 | TypeScript | 72909 | 0.9% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3ATypeScript&type=repositories); private portion not publicly verifiable |
 | Dockerfile | 3396 | &lt;0.1% | [Public examples](https://github.com/search?q=user%3Aaymanbounaouj%20language%3ADockerfile&type=repositories); private portion not publicly verifiable |
