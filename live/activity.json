@@ -2,9 +2,17 @@
   "schema": 1,
   "source": "github-rest-public-repository-activity",
   "owner": "aymanbounaouj",
-  "generated_at_utc": "2026-12-04T08:40:40.758550+00:00",
+  "generated_at_utc": "2026-12-07T08:50:53.866928+00:00",
   "public_repository_count": 16,
   "recent_repositories": [
+    {
+      "name": "morocco2030",
+      "url": "https://github.com/aymanbounaouj/morocco2030",
+      "last_push": "2026-12-07T06:03:27+00:00",
+      "branch": "main",
+      "commit_sha": "439d7d8097f00c58a856f27b92589db0edd36587",
+      "commit_url": "https://github.com/aymanbounaouj/morocco2030/commit/439d7d8097f00c58a856f27b92589db0edd36587"
+    },
     {
       "name": "CheatSheetSeries",
       "url": "https://github.com/aymanbounaouj/CheatSheetSeries",
@@ -20,14 +28,6 @@
       "branch": "main",
       "commit_sha": "382e5babd328a58b70b13f5df12d0d2b0680df3d",
       "commit_url": "https://github.com/aymanbounaouj/portfolio-ayman/commit/382e5babd328a58b70b13f5df12d0d2b0680df3d"
-    },
-    {
-      "name": "morocco2030",
-      "url": "https://github.com/aymanbounaouj/morocco2030",
-      "last_push": "2026-12-02T08:51:09+00:00",
-      "branch": "main",
-      "commit_sha": "439d7d8097f00c58a856f27b92589db0edd36587",
-      "commit_url": "https://github.com/aymanbounaouj/morocco2030/commit/439d7d8097f00c58a856f27b92589db0edd36587"
     },
     {
       "name": "violetgate",
