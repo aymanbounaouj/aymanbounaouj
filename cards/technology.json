@@ -5,6 +5,11 @@
     "Batchfile": [
       {
         "scope": "private-language-aggregate"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": "languages"
       }
     ],
     "Blade": [
@@ -123,6 +128,18 @@
       }
     ],
     "GitHub Actions": [
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": ".github/workflows/ci.yml",
+        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": ".github/workflows/release-candidate.yml",
+        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+      },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/PC-Full-Check",
@@ -414,6 +431,29 @@
     "Python": [
       {
         "scope": "private-language-aggregate"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": ".github/workflows/ci.yml",
+        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": ".github/workflows/release-candidate.yml",
+        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": "languages"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": "pyproject.toml",
+        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
       },
       {
         "scope": "public-owned",

@@ -2,13 +2,13 @@
   "schema": 2,
   "source": "github-rest-public-repository-activity",
   "owner": "aymanbounaouj",
-  "generated_at_utc": "2026-12-11T03:45:53.541193+00:00",
-  "public_original_repository_count": 9,
+  "generated_at_utc": "2026-12-11T21:17:45.907367+00:00",
+  "public_original_repository_count": 10,
   "language_scope": "public-plus-private",
   "language_bytes": [
     [
       "Python",
-      2733401
+      2759845
     ],
     [
       "PHP",
@@ -44,10 +44,14 @@
     ],
     [
       "Batchfile",
-      2536
+      2779
     ]
   ],
   "other_repositories": [
+    {
+      "name": "FileLocator",
+      "url": "https://github.com/aymanbounaouj/FileLocator"
+    },
     {
       "name": "portfolio-ayman",
       "url": "https://github.com/aymanbounaouj/portfolio-ayman"
