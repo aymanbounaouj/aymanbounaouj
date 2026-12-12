@@ -2,8 +2,8 @@
   "schema": 1,
   "username": "aymanbounaouj",
   "source": "github-rest-public-dashboard",
-  "fetched_at_utc": "2026-12-11T03:46:02+00:00",
-  "merged_public_prs": 79,
+  "fetched_at_utc": "2026-12-12T11:25:24+00:00",
+  "merged_public_prs": 80,
   "repositories": {
     "morocco2030": {
       "visibility": "public",
@@ -33,7 +33,7 @@
       "visibility": "public",
       "stars": 2,
       "forks": 1,
-      "pushed_at": "2026-12-10T09:56:04+00:00"
+      "pushed_at": "2026-12-11T21:17:59+00:00"
     },
     "Understand-Anything": {
       "visibility": "public",
