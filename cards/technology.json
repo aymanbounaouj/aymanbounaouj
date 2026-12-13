@@ -132,13 +132,19 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/FileLocator",
         "path": ".github/workflows/ci.yml",
-        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": ".github/workflows/code-scanning.yml",
+        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/FileLocator",
         "path": ".github/workflows/release-candidate.yml",
-        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
       },
       {
         "scope": "public-owned",
@@ -300,6 +306,13 @@
         "ref": "439d7d8097f00c58a856f27b92589db0edd36587"
       }
     ],
+    "NSIS": [
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": "languages"
+      }
+    ],
     "Node.js": [
       {
         "scope": "public-owned",
@@ -416,6 +429,11 @@
       },
       {
         "scope": "public-owned",
+        "repository": "aymanbounaouj/FileLocator",
+        "path": "languages"
+      },
+      {
+        "scope": "public-owned",
         "repository": "aymanbounaouj/PC-Full-Check",
         "path": "languages"
       }
@@ -436,13 +454,13 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/FileLocator",
         "path": ".github/workflows/ci.yml",
-        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/FileLocator",
         "path": ".github/workflows/release-candidate.yml",
-        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
       },
       {
         "scope": "public-owned",
@@ -453,7 +471,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/FileLocator",
         "path": "pyproject.toml",
-        "ref": "dfd927af6c31393a659bbb0048e5cb14da8ccc41"
+        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
       },
       {
         "scope": "public-owned",

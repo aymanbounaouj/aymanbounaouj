@@ -1,35 +1,7 @@
 {
   "username": "aymanbounaouj",
-  "total_contributions": 1379,
+  "total_contributions": 1414,
   "days": [
-    {
-      "date": "2025-12-07",
-      "count": 0
-    },
-    {
-      "date": "2025-12-08",
-      "count": 0
-    },
-    {
-      "date": "2025-12-09",
-      "count": 0
-    },
-    {
-      "date": "2025-12-10",
-      "count": 0
-    },
-    {
-      "date": "2025-12-11",
-      "count": 0
-    },
-    {
-      "date": "2025-12-12",
-      "count": 0
-    },
-    {
-      "date": "2025-12-13",
-      "count": 0
-    },
     {
       "date": "2025-12-14",
       "count": 0
@@ -1480,13 +1452,17 @@
     },
     {
       "date": "2026-12-11",
-      "count": 12
+      "count": 22
     },
     {
       "date": "2026-12-12",
-      "count": 0
+      "count": 23
+    },
+    {
+      "date": "2026-12-13",
+      "count": 2
     }
   ],
   "source": "github-graphql-contributionCalendar",
-  "fetched_at_utc": "2026-12-12T11:25:22+00:00"
+  "fetched_at_utc": "2026-12-13T03:12:36+00:00"
 }
