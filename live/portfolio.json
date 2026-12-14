@@ -2,13 +2,13 @@
   "schema": 2,
   "source": "github-rest-public-repository-activity",
   "owner": "aymanbounaouj",
-  "generated_at_utc": "2026-12-13T03:12:28.683817+00:00",
+  "generated_at_utc": "2026-12-14T08:11:24.518694+00:00",
   "public_original_repository_count": 10,
   "language_scope": "public-plus-private",
   "language_bytes": [
     [
       "Python",
-      3098404
+      3194094
     ],
     [
       "PHP",
@@ -20,11 +20,11 @@
     ],
     [
       "JavaScript",
-      463808
+      464574
     ],
     [
       "CSS",
-      302643
+      313974
     ],
     [
       "PowerShell",
@@ -32,7 +32,7 @@
     ],
     [
       "HTML",
-      112539
+      114115
     ],
     [
       "TypeScript",
@@ -40,7 +40,7 @@
     ],
     [
       "NSIS",
-      4198
+      4783
     ],
     [
       "Dockerfile",
@@ -48,13 +48,13 @@
     ],
     [
       "Batchfile",
-      2779
+      2775
     ]
   ],
   "other_repositories": [
     {
-      "name": "FileLocator",
-      "url": "https://github.com/aymanbounaouj/FileLocator"
+      "name": "Kezunor",
+      "url": "https://github.com/aymanbounaouj/Kezunor"
     },
     {
       "name": "portfolio-ayman",
@@ -112,12 +112,6 @@
       "number": 3070,
       "url": "https://github.com/OWASP/CheatSheetSeries/pull/3070",
       "merged_at": "2026-12-02T22:12:07+00:00"
-    },
-    {
-      "name": "php/doc-en",
-      "number": 5930,
-      "url": "https://github.com/php/doc-en/pull/5930",
-      "merged_at": "2026-10-12T21:01:48+00:00"
     },
     {
       "name": "HichamFaska/SGA-BTS",

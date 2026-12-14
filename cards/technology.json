@@ -8,7 +8,7 @@
       },
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
         "path": "languages"
       }
     ],
@@ -25,6 +25,11 @@
     "CSS": [
       {
         "scope": "private-language-aggregate"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/Kezunor",
+        "path": "languages"
       },
       {
         "scope": "public-owned",
@@ -130,21 +135,27 @@
     "GitHub Actions": [
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/ci.yml",
-        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
+        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
       },
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/code-scanning.yml",
-        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
+        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
       },
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
+        "path": ".github/workflows/pages.yml",
+        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/release-candidate.yml",
-        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
+        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
       },
       {
         "scope": "public-owned",
@@ -231,6 +242,11 @@
       },
       {
         "scope": "public-owned",
+        "repository": "aymanbounaouj/Kezunor",
+        "path": "languages"
+      },
+      {
+        "scope": "public-owned",
         "repository": "aymanbounaouj/ab-train-ticket-studio",
         "path": "languages"
       },
@@ -258,6 +274,11 @@
     "JavaScript": [
       {
         "scope": "private-language-aggregate"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/Kezunor",
+        "path": "languages"
       },
       {
         "scope": "public-owned",
@@ -309,7 +330,7 @@
     "NSIS": [
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
         "path": "languages"
       }
     ],
@@ -429,7 +450,7 @@
       },
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
         "path": "languages"
       },
       {
@@ -452,26 +473,32 @@
       },
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/ci.yml",
-        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
+        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
       },
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
+        "path": ".github/workflows/pages.yml",
+        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/release-candidate.yml",
-        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
+        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
       },
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
         "path": "languages"
       },
       {
         "scope": "public-owned",
-        "repository": "aymanbounaouj/FileLocator",
+        "repository": "aymanbounaouj/Kezunor",
         "path": "pyproject.toml",
-        "ref": "8135e854263bb934332a8e8e5d7d76a6cf70ee44"
+        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
       },
       {
         "scope": "public-owned",
