@@ -137,25 +137,31 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/ci.yml",
-        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/code-scanning.yml",
-        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/Kezunor",
+        "path": ".github/workflows/msix-review.yml",
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/pages.yml",
-        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/release-candidate.yml",
-        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
       },
       {
         "scope": "public-owned",
@@ -475,19 +481,25 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/ci.yml",
-        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
+      },
+      {
+        "scope": "public-owned",
+        "repository": "aymanbounaouj/Kezunor",
+        "path": ".github/workflows/msix-review.yml",
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/pages.yml",
-        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
       },
       {
         "scope": "public-owned",
         "repository": "aymanbounaouj/Kezunor",
         "path": ".github/workflows/release-candidate.yml",
-        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
       },
       {
         "scope": "public-owned",
@@ -498,7 +510,7 @@
         "scope": "public-owned",
         "repository": "aymanbounaouj/Kezunor",
         "path": "pyproject.toml",
-        "ref": "69cd871b3763b9b322af5fbeb6cabb9b7202985e"
+        "ref": "ba4adc4ece3c156b4b7ad17c6b5425e352fa3a14"
       },
       {
         "scope": "public-owned",
