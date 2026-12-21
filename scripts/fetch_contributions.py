@@ -11,7 +11,8 @@ import os
 import sys
 from pathlib import Path
 import tempfile
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from github_http import read_json as read_api_json, urlopen
 from urllib.error import HTTPError, URLError
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -37,8 +38,7 @@ def read_data(token:str) -> dict:
         'Accept':'application/vnd.github+json',
         'User-Agent':'ayman-github-profile-readme/2.0',
     },method='POST')
-    with urlopen(req,timeout=25) as res:
-        response=json.load(res)
+    response=read_api_json(req, urlopen)
     if response.get('errors'):
         raise RuntimeError('GitHub GraphQL returned an error; no data was overwritten')
     try:

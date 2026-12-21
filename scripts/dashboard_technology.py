@@ -17,6 +17,7 @@ from dashboard_data import ROOT, read_json, write_snapshot
 from engineering import dependency_names
 from live_profile import API, NAME, OWNER, SHA, request_json
 from technology_detection import DEPENDENCIES, LOCKFILES, detect, evidence_kind, file_labels, safe_label
+from repository_identity import public_identity, valid_name, RepositoryUnavailable, IdentityMismatch
 
 SEED = ROOT / "data/dashboard-technology.json"
 SOURCE = "github-rest-public-dashboard-technology"
@@ -40,7 +41,9 @@ OWNED = "public-owned"
 EXTERNAL = "verified-external"
 PRIVATE = "private-language-aggregate"
 FILE_LIMIT = 256_000
-EXTERNAL_REPOSITORY = "Egonex-AI/Understand-Anything"
+EXTERNAL_REPOSITORY = "KnowifyLab/Understand-Anything"
+EXTERNAL_REPOSITORY_ID = 1182081931
+HISTORICAL_EXTERNAL = "Egonex-AI/Understand-Anything"
 EXTERNAL_PULL = 794
 EXTERNAL_FILES = ("package.json", "understand-anything-plugin/packages/dashboard/package.json")
 # Only the historical schema uses the fixed evidence paths and approved grid limits.
@@ -168,29 +171,29 @@ def discover_owned(fetch) -> OwnedEvidence:
 
 
 def add_external(fetch, evidence):
-    url = f"{API}/repos/{EXTERNAL_REPOSITORY}"
     try:
-        metadata = fetch(url)
-        name = metadata.get("full_name") if isinstance(metadata, dict) else None
-        if not isinstance(name, str) or name.casefold() != EXTERNAL_REPOSITORY.casefold():
-            raise ValueError("Unverified external repository")
-        if metadata.get("private") is not False or metadata.get("visibility") != "public":
-            return
+        metadata = public_identity(fetch, EXTERNAL_REPOSITORY, EXTERNAL_REPOSITORY_ID, external=True)
+        name = metadata["full_name"]
+        url = f"{API}/repos/{name}"
         pull = fetch(f"{url}/pulls/{EXTERNAL_PULL}")
+    except (RepositoryUnavailable, IdentityMismatch):
+        return
     except HTTPError as exc:
         if exc.code != 404:
             raise
         exc.close()
-        return
+        return  # A removed/private upstream is no longer eligible for new evidence.
     if (not isinstance(pull, dict) or pull.get("number") != EXTERNAL_PULL
             or not isinstance(pull.get("user"), dict) or not isinstance(pull.get("base"), dict)):
         raise ValueError("Unverified external pull request")
     author = pull["user"].get("login")
     base_repo = pull["base"].get("repo")
-    base_name = base_repo.get("full_name") if isinstance(base_repo, dict) else None
-    if not isinstance(author, str) or not isinstance(base_name, str):
+    if (not isinstance(base_repo, dict) or not isinstance(author, str)
+            or not valid_name(base_repo.get("full_name"))):
         raise ValueError("Missing external pull request identity")
-    if author.casefold() != OWNER.casefold() or base_name.casefold() != EXTERNAL_REPOSITORY.casefold():
+    if (author.casefold() != OWNER.casefold() or base_repo["full_name"].casefold() != name.casefold()
+            or base_repo.get("private") is not False or type(base_repo.get("id")) is not int
+            or base_repo["id"] != EXTERNAL_REPOSITORY_ID):
         return
     ref = latest_commit(fetch, url)
     for path in EXTERNAL_FILES:
@@ -201,8 +204,8 @@ def add_external(fetch, evidence):
                 raise
             exc.close()
             continue
-        record(evidence, detect(path, text), scope=EXTERNAL, repository=EXTERNAL_REPOSITORY,
-               path=path, ref=ref, pull_request=EXTERNAL_PULL)
+        record(evidence, detect(path, text), scope=EXTERNAL, repository=name,
+               repository_id=EXTERNAL_REPOSITORY_ID, path=path, ref=ref, pull_request=EXTERNAL_PULL)
 
 
 def snapshot(fetch, owned, private_summary):
@@ -229,7 +232,7 @@ def historical_proof(label, proof):
         return False
     owner, name = repo.lower().split("/")
     files = LEGACY_FILES.get(name) if owner in {OWNER.lower(), "aymanbouanouj"} else None
-    if repo == EXTERNAL_REPOSITORY:
+    if repo in (HISTORICAL_EXTERNAL, EXTERNAL_REPOSITORY):
         files = EXTERNAL_FILES
     if files is None:
         return False
@@ -258,8 +261,13 @@ def current_proof(label, proof):
         return False
     fields = {"scope", "repository", "path", "ref"}
     if scope == EXTERNAL:
-        return (set(proof) == fields | {"pull_request"} and repo == EXTERNAL_REPOSITORY
-                and path in EXTERNAL_FILES and proof["pull_request"] == EXTERNAL_PULL)
+        pinned = (set(proof) == fields | {"pull_request", "repository_id"}
+                  and type(proof["repository_id"]) is int and proof["repository_id"] == EXTERNAL_REPOSITORY_ID
+                  and valid_name(repo) and owner.casefold() != OWNER.casefold())
+        historical = (set(proof) == fields | {"pull_request"}
+                      and repo in (HISTORICAL_EXTERNAL, EXTERNAL_REPOSITORY))
+        return ((pinned or historical) and path in EXTERNAL_FILES
+                and type(proof["pull_request"]) is int and proof["pull_request"] == EXTERNAL_PULL)
     return scope == OWNED and set(proof) == fields
 
 
