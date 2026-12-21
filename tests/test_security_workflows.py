@@ -50,20 +50,34 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertIn('interval: "weekly"', config)
         self.assertEqual(config.count("open-pull-requests-limit: 5"), 2)
         requirements = (ROOT / "requirements-ci.txt").read_text(encoding="utf-8")
-        # Pin an exact, reviewable version, but permit Dependabot security upgrades.
-        specs = [
-            line.strip() for line in requirements.splitlines()
-            if line.strip() and not line.lstrip().startswith("#")
-        ]
-        self.assertEqual(len(specs), 1, "Renderer requirements must be explicit and minimal")
-        self.assertRegex(
-            specs[0],
-            r"^CairoSVG==[0-9]+\.[0-9]+\.[0-9]+(?:\.post[0-9]+)?$",
-            "CairoSVG must use a pinned version, not a floating or remote dependency",
-        )
+        # Each resolved wheel is hash-pinned; version changes remain reviewable.
+        entries = [line.strip() for line in requirements.splitlines()
+                   if line.strip() and not line.lstrip().startswith("#")]
+        names = set()
+        active = False
+        for line in entries:
+            if line.startswith("--hash="):
+                self.assertTrue(active)
+                self.assertRegex(line, r"^--hash=sha256:[a-f0-9]{64}(?: \\)?$")
+            else:
+                self.assertFalse(active, "Previous requirement must end with a hash")
+                match = re.fullmatch(r"([A-Za-z0-9-]+)==[0-9]+(?:\.[0-9]+)+(?: \\)", line)
+                self.assertIsNotNone(match, line)
+                names.add(match.group(1).lower())
+            active = line.endswith("\\")
+        self.assertFalse(active)
+        self.assertEqual(names, {"cairosvg", "cairocffi", "cffi", "cssselect2", "defusedxml",
+                                 "pillow", "pycparser", "tinycss2", "webencodings"})
         workflow = (WORKFLOWS / "profile-refresh.yml").read_text(encoding="utf-8")
-        self.assertEqual(workflow.count("pip install --disable-pip-version-check -r requirements-ci.txt"), 3)
-        self.assertNotIn("pip install --disable-pip-version-check 'CairoSVG==", workflow)
+        install = "--require-hashes --only-binary=:all: -r requirements-ci.txt"
+        self.assertEqual(workflow.count(install), 2)
+        self.assertNotIn("persist-credentials: true", workflow)
+        self.assertEqual(workflow.count("python3 -m venv"), 2)
+        self.assertEqual(workflow.count("pip check"), 2)
+        self.assertIn("github.triggering_actor == 'aymanbounaouj'", workflow)
+        ci = (WORKFLOWS / "security-ci.yml").read_text(encoding="utf-8")
+        self.assertIn(install, ci)
+        self.assertIn("scripts/mobile_png.py --render", ci)
 
     def test_codeql_has_manual_review_branch_scan(self):
         content = (WORKFLOWS / "codeql.yml").read_text(encoding="utf-8")
@@ -105,7 +119,7 @@ class WorkflowSecurityTests(unittest.TestCase):
 
     def test_publication_never_pushes_main_directly(self):
         content = (WORKFLOWS / "profile-refresh.yml").read_text(encoding="utf-8")
-        self.assertIn('git push -u origin "${review_branch}"', content)
+        self.assertIn('push -u origin "${review_branch}"', content)
         self.assertIn("gh pr create --base main", content)
         self.assertNotIn("git push origin HEAD:main", content)
         self.assertIn("codeql.yml on that same branch", content)

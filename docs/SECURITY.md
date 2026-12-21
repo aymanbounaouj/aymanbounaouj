@@ -95,9 +95,12 @@ and [repository language endpoint](https://docs.github.com/en/rest/repos/repos#l
 - Dependabot proposes reviewable weekly GitHub Actions and pip changes.
   Never auto-approve or merge solely because a bot authored a PR.
   Check release notes, immutable tag/commit provenance, current base and tests.
-- Dashboard rendering dependency installation uses version and hash pins.
-  The historical CairoSVG path has a direct version pin; its dependency
-  closure deserves separate maintenance.
+- Dashboard and historical CairoSVG rendering use exact version and official
+  PyPI wheel SHA-256 pins. The historical lock covers the nine resolved
+  packages for Linux x86-64 CPython 3.11–3.15. Both historical jobs install
+  in isolated virtual environments before receiving a GitHub token; CI
+  rehearses rasterization and verifies the resulting PNG manifest. The
+  optional review publisher avoids persisted checkout credentials.
 
 ## Owner-only settings checklist (not verified by the audit connection)
 
