@@ -45,6 +45,14 @@ jobs:
           python3 scripts/mobile_png.py --verify
           python3 scripts/tech_stack.py --verify
           python3 scripts/engineering.py --verify
+      - name: Rehearse hash-pinned historical rasterization without credentials
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/legacy-raster-check"
+          "$RUNNER_TEMP/legacy-raster-check/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r requirements-ci.txt
+          "$RUNNER_TEMP/legacy-raster-check/bin/python" -m pip check
+          "$RUNNER_TEMP/legacy-raster-check/bin/python" scripts/mobile_png.py --render
+          "$RUNNER_TEMP/legacy-raster-check/bin/python" scripts/mobile_png.py --verify
 
   secret-scan:
     name: Full-history secret scan (Gitleaks)

@@ -98,7 +98,7 @@ def main()->int:
     assert "github.event_name == 'workflow_dispatch' && inputs.publish == true" in wf
     assert "github.actor == 'aymanbounaouj'" in wf
     assert 'test "${GITHUB_ACTOR}" = "aymanbounaouj"' in wf
-    assert 'git push -u origin "${review_branch}"' in wf
+    assert 'push -u origin "${review_branch}"' in wf
     assert 'gh pr create --base main' in wf
     assert 'pull-requests: write' in wf
     assert 'git push origin HEAD:main' not in wf

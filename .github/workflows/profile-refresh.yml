@@ -32,10 +32,13 @@ jobs:
           persist-credentials: false
       - name: Check Python syntax before refreshing generated artifacts
         run: python3 -m compileall -q scripts tests
-      - name: Install pinned dashboard test dependency
-        run: >-
-          python3 -m pip install --disable-pip-version-check --require-hashes --no-deps
-          --only-binary=:all: -r requirements-dashboard.txt
+      - name: Install hash-pinned historical renderer in a clean environment
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/legacy-profile-venv"
+          "$RUNNER_TEMP/legacy-profile-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r requirements-ci.txt -r requirements-dashboard.txt
+          "$RUNNER_TEMP/legacy-profile-venv/bin/python" -m pip check
+          echo "$RUNNER_TEMP/legacy-profile-venv/bin" >> "$GITHUB_PATH"
       - name: Query public project evidence and render
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -46,7 +49,6 @@ jobs:
           python3 scripts/engineering.py --render
           python3 scripts/engineering.py --verify
           python3 scripts/tech_stack.py --verify
-          python3 -m pip install --disable-pip-version-check -r requirements-ci.txt
           python3 scripts/mobile_png.py --render
           python3 scripts/mobile_png.py --switch-readme
           python3 scripts/mobile_png.py --verify
@@ -56,7 +58,6 @@ jobs:
         run: |
           python3 scripts/fetch_contributions.py
           python3 scripts/render_profile.py --data data/contributions.json --no-static
-          python3 -m pip install --disable-pip-version-check -r requirements-ci.txt
           python3 scripts/mobile_png.py --render
           python3 scripts/mobile_png.py --switch-readme
           python3 scripts/mobile_png.py --verify
@@ -66,7 +67,7 @@ jobs:
 
   publish:
     name: Update verified profile only
-    if: ${{ github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && vars.ENABLE_SCHEDULED_PROFILE_PUBLISH == 'true') || (github.event_name == 'workflow_dispatch' && inputs.publish == true && github.actor == 'aymanbounaouj')) }}
+    if: ${{ github.repository == 'aymanbounaouj/aymanbounaouj' && github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && vars.ENABLE_SCHEDULED_PROFILE_PUBLISH == 'true') || (github.event_name == 'workflow_dispatch' && inputs.publish == true && github.actor == 'aymanbounaouj' && github.triggering_actor == 'aymanbounaouj')) }}
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -76,11 +77,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true
-      - name: Install pinned dashboard test dependency
-        run: >-
-          python3 -m pip install --disable-pip-version-check --require-hashes --no-deps
-          --only-binary=:all: -r requirements-dashboard.txt
+          persist-credentials: false
+      - name: Install hash-pinned historical renderer in a clean environment
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/legacy-profile-venv"
+          "$RUNNER_TEMP/legacy-profile-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r requirements-ci.txt -r requirements-dashboard.txt
+          "$RUNNER_TEMP/legacy-profile-venv/bin/python" -m pip check
+          echo "$RUNNER_TEMP/legacy-profile-venv/bin" >> "$GITHUB_PATH"
       - name: Refresh and validate public evidence
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -91,7 +95,6 @@ jobs:
           python3 scripts/engineering.py --render
           python3 scripts/fetch_contributions.py
           python3 scripts/render_profile.py --data data/contributions.json --no-static
-          python3 -m pip install --disable-pip-version-check -r requirements-ci.txt
           python3 scripts/mobile_png.py --render
           python3 scripts/mobile_png.py --switch-readme
           python3 scripts/mobile_png.py --verify
@@ -104,9 +107,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "aymanbounaouj/aymanbounaouj"
           test "${GITHUB_REF}" = "refs/heads/main"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            test "${GITHUB_ACTOR}" = "aymanbounaouj" || { echo 'Only the owner may manually publish verified profile updates'; exit 1; }
+            test "${GITHUB_ACTOR}" = "aymanbounaouj" && test "$GITHUB_TRIGGERING_ACTOR" = "aymanbounaouj" || { echo 'Only the owner may manually publish verified profile updates'; exit 1; }
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -124,7 +130,9 @@ jobs:
           review_branch="automation/profile-refresh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git switch -c "${review_branch}"
           git commit -m 'chore: propose verified profile evidence update'
-          git push -u origin "${review_branch}"
+          basic="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$basic"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $basic" push -u origin "${review_branch}"
           # GitHub requires repository Actions setting "Allow GitHub Actions to
           # create and approve pull requests" for this command to succeed.
           # GITHUB_TOKEN-created pull requests do not normally trigger push/PR
