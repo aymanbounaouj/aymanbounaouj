@@ -15,7 +15,8 @@ import re
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from github_http import read_json as read_api_json, urlopen
 from xml.etree import ElementTree as ET
 
 OWNER = "aymanbounaouj"
@@ -54,8 +55,7 @@ def request_json(url: str, token: str, opener=urlopen):
         "User-Agent": "AB-Profile-PublicActivity/4.0",
         "X-GitHub-Api-Version": "2022-11-28",
     })
-    with opener(request, timeout=25) as response:
-        return json.load(response)
+    return read_api_json(request, opener)
 
 
 def repository_url(name: str) -> str:

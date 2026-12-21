@@ -8,8 +8,12 @@ on:
     paths:
       - '.github/workflows/profile-live.yml'
       - 'scripts/live_*.py'
+      - 'scripts/github_http.py'
+      - 'scripts/repository_identity.py'
       - 'scripts/tech_icon_paths.json'
       - 'scripts/dashboard_data.py'
+      - 'scripts/featured_contributions.py'
+      - 'data/featured-contributions.json'
       - 'scripts/dashboard_technology.py'
       - 'scripts/technology_detection.py'
       - 'scripts/engineering.py'
@@ -33,7 +37,7 @@ jobs:
     name: Refresh verified public activity on a separate branch
     if: github.repository == 'aymanbounaouj/aymanbounaouj' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     concurrency:
       group: profile-live-public-activity
       cancel-in-progress: false
@@ -53,52 +57,46 @@ jobs:
         run: >-
           python3 -m pip install --disable-pip-version-check --require-hashes --no-deps
           --only-binary=:all: -r requirements-dashboard.txt
-      - name: Refresh technology evidence independently every hour
+      - name: Validate trusted source before collecting or publishing
+        run: |
+          set -euo pipefail
+          python3 -m compileall -q scripts tests
+          python3 -m unittest discover -s tests -v
+          python3 scripts/validate.py
+      - name: Build verified technology and portfolio families
+        id: technology
+        timeout-minutes: 8
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PRIVATE_LANGUAGE_TOKEN: ${{ secrets.PRIVATE_LANGUAGE_TOKEN }}
-        run: |
-          set -euo pipefail
-          destination="$RUNNER_TEMP/technology-build"
-          python3 scripts/dashboard_technology.py --output "$destination/technology.json" \
-            --previous "$RUNNER_TEMP/live-worktree/cards/technology.json" \
-            --portfolio-output "$RUNNER_TEMP/portfolio-build"
-          python3 scripts/render_svg_cards.py --technology-only \
-            --technology "$destination/technology.json" --output "$destination"
-          if [ -d "$RUNNER_TEMP/portfolio-build" ]; then
-            python3 scripts/live_portfolio.py --verify --output "$RUNNER_TEMP/portfolio-build"
-          fi
-      - name: Build verified public activity snapshot
+        run: python3 scripts/live_refresh.py build --family technology --stage "$RUNNER_TEMP/live-stage"
+      - name: Build verified public activity independently
+        id: activity
+        timeout-minutes: 3
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          python3 scripts/live_profile.py --build --output "$RUNNER_TEMP/activity-build"
-          python3 scripts/live_profile.py --verify --output "$RUNNER_TEMP/activity-build"
-          python3 scripts/live_contributions.py --build --output "$RUNNER_TEMP/contribution-build"
-          python3 scripts/live_contributions.py --verify --output "$RUNNER_TEMP/contribution-build"
-          python3 -m unittest discover -s tests -v
-          python3 scripts/validate.py
-      - name: Build the daily dashboard from verified GitHub data
+        run: python3 scripts/live_refresh.py build --family activity --stage "$RUNNER_TEMP/live-stage"
+      - name: Build verified calendar independently
+        id: calendar
+        timeout-minutes: 2
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/live_refresh.py build --family calendar --stage "$RUNNER_TEMP/live-stage"
+      - name: Build verified dashboard metadata independently
+        id: metadata
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/live_refresh.py build --family metadata --stage "$RUNNER_TEMP/live-stage"
+      - name: Assemble validated families and refresh health
         run: |
           set -euo pipefail
-          retained="$RUNNER_TEMP/live-worktree/cards"
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && \
-             python3 scripts/dashboard_data.py --is-today --output "$retained/public.json" && \
-             python3 scripts/render_svg_cards.py --activity-only --verify \
-               --calendar "$retained/contributions.json" --public "$retained/public.json" --output "$retained"; then
-            echo 'Dashboard already verified today; keeping the existing cards.'
-            exit 0
-          fi
-          destination="$RUNNER_TEMP/dashboard-build"
-          mkdir -p "$destination"
-          cp "$RUNNER_TEMP/contribution-build/contributions.json" "$destination/contributions.json"
-          python3 scripts/dashboard_data.py --output "$destination/public.json"
-          python3 scripts/render_svg_cards.py --activity-only --require-fresh \
-            --calendar "$destination/contributions.json" --public "$destination/public.json" --output "$destination"
-      - name: Publish generated artifacts only to the unprotected data branch
+          python3 scripts/live_refresh.py assemble --stage "$RUNNER_TEMP/live-stage" --target "$RUNNER_TEMP/live-worktree"
+      - name: Publish verified changed artifacts only to the generated branch
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -106,92 +104,17 @@ jobs:
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = "aymanbounaouj/aymanbounaouj"
           test "$GITHUB_REF" = "refs/heads/main"
-          mkdir -p "$RUNNER_TEMP/live-worktree/live"
-          cp "$RUNNER_TEMP/activity-build/activity.svg" "$RUNNER_TEMP/live-worktree/live/activity.svg"
-          cp "$RUNNER_TEMP/activity-build/activity.json" "$RUNNER_TEMP/live-worktree/live/activity.json"
-          cp "$RUNNER_TEMP/contribution-build/contributions.svg" "$RUNNER_TEMP/live-worktree/live/contributions.svg"
-          cp "$RUNNER_TEMP/contribution-build/stats.svg" "$RUNNER_TEMP/live-worktree/live/stats.svg"
-          cp "$RUNNER_TEMP/contribution-build/contributions.json" "$RUNNER_TEMP/live-worktree/live/contributions.json"
-          if [ -d "$RUNNER_TEMP/portfolio-build" ]; then
-            cp "$RUNNER_TEMP/portfolio-build/"portfolio* "$RUNNER_TEMP/live-worktree/live/"
-          fi
-          mkdir -p "$RUNNER_TEMP/live-worktree/cards"
-          cp "$RUNNER_TEMP/technology-build/"*.svg "$RUNNER_TEMP/technology-build/technology.json" "$RUNNER_TEMP/live-worktree/cards/"
-          if [ -d "$RUNNER_TEMP/dashboard-build" ]; then
-            cp "$RUNNER_TEMP/dashboard-build/"*.svg "$RUNNER_TEMP/dashboard-build/"*.json "$RUNNER_TEMP/live-worktree/cards/"
-          fi
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           cd "$RUNNER_TEMP/live-worktree"
-          # Reconcile the linked report format when migrating a retained valid snapshot.
-          python3 "$GITHUB_WORKSPACE/scripts/live_portfolio.py" --repair-markdown --output live
-          python3 "$GITHUB_WORKSPACE/scripts/live_profile.py" --verify --output live
-          python3 "$GITHUB_WORKSPACE/scripts/live_contributions.py" --verify --output live
-          python3 "$GITHUB_WORKSPACE/scripts/live_portfolio.py" --verify --output live
-          python3 - "$RUNNER_TEMP/activity-build/activity.json" live/activity.json HEAD <<'PYCODE'
-          # Do not publish a new branch commit merely because time advanced.
-          import json, subprocess, sys
-          old = subprocess.run(["git", "show", "HEAD:live/activity.json"], capture_output=True, text=True)
-          if old.returncode == 0:
-              before = json.loads(old.stdout)
-              after = json.load(open(sys.argv[1], encoding="utf-8"))
-              before.pop("generated_at_utc", None)
-              after.pop("generated_at_utc", None)
-              if before == after:
-                  print("No substantive public changes: publish not needed")
-                  subprocess.run(["git", "restore", "--", "live/activity.svg", "live/activity.json"], check=True)
-          PYCODE
-          python3 - <<'PYCODE'
-          import json, subprocess
-          from pathlib import Path
-          old = subprocess.run(["git", "show", "HEAD:live/contributions.json"], capture_output=True, text=True)
-          if old.returncode == 0:
-              before = json.loads(old.stdout)
-              after = json.loads(Path("live/contributions.json").read_text(encoding="utf-8"))
-              before.pop("fetched_at_utc", None)
-              after.pop("fetched_at_utc", None)
-              if before == after:
-                  print("Contributions unchanged — retain previously verified graphics")
-                  subprocess.run(["git", "restore", "--", "live/contributions.svg", "live/stats.svg", "live/contributions.json"], check=True)
-          PYCODE
-          python3 - <<'PYCODE'
-          import json, subprocess
-          from pathlib import Path
-          old = subprocess.run(["git", "show", "HEAD:live/portfolio.json"], capture_output=True, text=True)
-          if old.returncode == 0:
-              before = json.loads(old.stdout)
-              after = json.loads(Path("live/portfolio.json").read_text(encoding="utf-8"))
-              before.pop("generated_at_utc", None)
-              after.pop("generated_at_utc", None)
-              assets = ("portfolio-tech.svg", "portfolio-projects.svg", "portfolio-collabs.svg")
-              renderer_unchanged = all(
-                  (old_svg := subprocess.run(
-                      ["git", "show", f"HEAD:live/{name}"],
-                      capture_output=True
-                  )).returncode == 0
-                  and old_svg.stdout == Path("live", name).read_bytes()
-                  for name in assets
-              )
-              if before == after and renderer_unchanged:
-                  print("Portfolio data unchanged: preserving approved illustrations")
-                  subprocess.run(["git", "restore", "--", "live/portfolio.json", "live/portfolio-tech.svg", "live/portfolio-projects.svg", "live/portfolio-collabs.svg"], check=True)
-          PYCODE
-          # Reconcile stale text only from the final retained GitHub JSON snapshot.
-          # An old activity SVG may have been generated by an older renderer.
-          # Rebuild from retained validated JSON, then verify all artifact families.
-          python3 "$GITHUB_WORKSPACE/scripts/live_profile.py" --repair-svg --output live
-          python3 "$GITHUB_WORKSPACE/scripts/live_portfolio.py" --repair-markdown --output live
-          # Verify all final artifacts after no-change git restore, before staging.
-          python3 "$GITHUB_WORKSPACE/scripts/live_profile.py" --verify --output live
-          python3 "$GITHUB_WORKSPACE/scripts/live_contributions.py" --verify --output live
-          python3 "$GITHUB_WORKSPACE/scripts/live_portfolio.py" --verify --output live
-          python3 "$GITHUB_WORKSPACE/scripts/render_svg_cards.py" --dynamic-only --verify \
-            --calendar cards/contributions.json --public cards/public.json \
-            --technology cards/technology.json --output cards
-          python3 "$GITHUB_WORKSPACE/scripts/live_language_share.py" --output live
-          python3 "$GITHUB_WORKSPACE/scripts/live_language_share.py" --verify --output live
-          git add -- live/activity.svg live/activity.json live/contributions.svg live/stats.svg live/contributions.json live/portfolio.json live/portfolio-tech.svg live/portfolio-projects.svg live/portfolio-collabs.svg live/portfolio.md live/portfolio-language-share.svg
-          git add -- cards/*.svg cards/contributions.json cards/public.json cards/technology.json
+          mapfile -t paths < "$RUNNER_TEMP/live-stage/publish-paths.txt"
+          if [ "${#paths[@]}" -eq 0 ]; then
+            echo 'No new verified data or health state.'
+            exit 0
+          fi
+          git add -- "${paths[@]}"
           if git diff --cached --quiet; then
-            echo "Live snapshot unchanged; no commit created."
+            echo 'Live snapshot unchanged; no commit created.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -201,12 +124,19 @@ jobs:
           echo "::add-mask::$basic"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $basic" \
             push origin HEAD:refs/heads/profile-live
+      - name: Report degraded refresh after publishing successful families
+        run: |
+          set -euo pipefail
+          if [ "$(cat "$RUNNER_TEMP/live-stage/degraded.txt")" = yes ]; then
+            echo "::error::Some profile sources are unavailable; verified families were published independently. See the job summary and live/refresh-health.json."
+            exit 1
+          fi
 
   preview:
     name: Verify dashboard with live GitHub APIs
     if: github.event_name == 'workflow_dispatch' && github.repository == 'aymanbounaouj/aymanbounaouj' && github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -217,22 +147,9 @@ jobs:
         run: >-
           python3 -m pip install --disable-pip-version-check --require-hashes --no-deps
           --only-binary=:all: -r requirements-dashboard.txt
-      - name: Rehearse the refresh without write permission
+      - name: Rehearse all independent refresh families without write permission
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          destination="$RUNNER_TEMP/dashboard-preview"
-          python3 scripts/live_contributions.py --build --output "$destination"
-          python3 scripts/dashboard_data.py --output "$destination/public.json"
-          python3 scripts/dashboard_technology.py --require-live --output "$destination/technology.json" \
-            --portfolio-output "$destination/legacy"
-          python3 scripts/live_portfolio.py --verify --output "$destination/legacy"
-          python3 scripts/live_language_share.py --output "$destination/legacy"
-          python3 scripts/live_language_share.py --verify --output "$destination/legacy"
-          python3 scripts/render_svg_cards.py --dynamic-only --require-fresh \
-            --calendar "$destination/contributions.json" --public "$destination/public.json" \
-            --technology "$destination/technology.json" --output "$destination/cards"
-          python3 scripts/render_svg_cards.py --dynamic-only --verify \
-            --calendar "$destination/contributions.json" --public "$destination/public.json" \
-            --technology "$destination/technology.json" --output "$destination/cards"
+          python3 scripts/live_refresh.py preview --stage "$RUNNER_TEMP/preview-stage" --target "$RUNNER_TEMP/preview-output"

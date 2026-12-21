@@ -150,3 +150,16 @@ binary checks. Account settings, token scope/expiry, private Security alerts,
 all historical image contents, unreachable Git objects, external copies and
 full independent penetration testing were not verified. No secret values
 should be collected to complete those checks.
+
+## Owner-selected contribution preparation
+
+The owner-dispatched `prepare-featured-contributions.yml` workflow runs only
+from trusted main. Its first job grants contents write to prepare an existing
+`selection/` review branch only, after checking its base, changed path and
+regular-file mode. It never accepts workflow/code changes from that branch,
+uses no private-language token, and never writes main or profile-live. A
+separate job with contents read and actions write dispatches the two existing
+CI workflows for the prepared head. This scoped Actions permission is needed
+for workflow dispatch; default repository permissions and PR approval settings
+are unchanged. The owner still reviews and merges under the existing ruleset.
+See [dashboard guide](DASHBOARD.md#owner-selected-contributions-edit-one-json-file).

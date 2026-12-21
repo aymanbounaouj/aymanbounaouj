@@ -12,6 +12,8 @@ from urllib.parse import urlencode
 
 from live_profile import API, OWNER, iso_utc, request_json
 from render_profile import analysis, validate_live_snapshot
+from featured_contributions import Contribution, load as load_featured
+from repository_identity import public_identity, RepositoryUnavailable, IdentityMismatch
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "github-rest-public-dashboard"
@@ -19,14 +21,9 @@ REPOS = (
     "morocco2030", "ab-train-ticket-studio", "PC-Full-Check", "violetgate",
     OWNER, "Understand-Anything", "gestion-vaccination",
 )
-CONTRIBUTIONS = (
-    ("Egonex-AI/Understand-Anything", "pull", 794),
-    ("OWASP/CheatSheetSeries", "issue", 2792),
-    ("php/doc-en", "pull", 5930),
-)
-OWASP_COMMENT = 6633108162
+CONTRIBUTIONS = load_featured()
 MERGED_SEARCH = "is:pr is:merged is:public author:" + OWNER
-STATUSES = {"Merged", "Open", "Closed", "Draft"}
+STATUSES = {"Merged", "Open", "Closed", "Draft", "Unavailable"}
 
 
 def read_json(path: Path) -> dict:
@@ -55,11 +52,8 @@ def count(value) -> int:
     return value
 
 
-def contribution_url(record: tuple[str, str, int]) -> str:
-    repo, kind, number = record
-    if kind == "issue":
-        return f"https://github.com/{repo}/issues/{number}#issuecomment-{OWASP_COMMENT}"
-    return f"https://github.com/{repo}/pull/{number}"
+def contribution_url(record: Contribution) -> str:
+    return record.url
 
 
 def public_repo(fetch, full_name: str) -> dict:
@@ -70,25 +64,34 @@ def public_repo(fetch, full_name: str) -> dict:
     return item
 
 
-def contribution_status(fetch, record: tuple[str, str, int]) -> str:
-    repo, kind, number = record
-    public_repo(fetch, repo)
+def contribution_status(fetch, record: Contribution) -> str:
+    repo, kind, number = record.repository, record.kind, record.number
+    identity = public_identity(fetch, repo, record.repository_id, external=True)
+    repo = identity["full_name"]
     if kind == "issue":
         issue = fetch(f"{API}/repos/{repo}/issues/{number}")
-        comment = fetch(f"{API}/repos/{repo}/issues/comments/{OWASP_COMMENT}")
         if (issue.get("number") != number or issue.get("pull_request") is not None
-                or comment.get("id") != OWASP_COMMENT
-                or comment.get("issue_url", "").casefold() != f"{API}/repos/{repo}/issues/{number}".casefold()
-                or comment.get("user", {}).get("login", "").casefold() != OWNER):
-            raise ValueError("Could not verify the author's public issue comment")
+                or (record.repository_id is not None and issue.get("repository_url", "").casefold()
+                    != f"{API}/repos/{repo}".casefold())):
+            raise ValueError("Could not verify the public issue")
+        if record.comment_id is not None:
+            comment = fetch(f"{API}/repos/{repo}/issues/comments/{record.comment_id}")
+            if (comment.get("id") != record.comment_id
+                    or comment.get("issue_url", "").casefold() != f"{API}/repos/{repo}/issues/{number}".casefold()
+                    or comment.get("user", {}).get("login", "").casefold() != OWNER.casefold()):
+                raise ValueError("Could not verify the author's public issue comment")
+        elif issue.get("user", {}).get("login", "").casefold() != OWNER.casefold():
+            raise ValueError("Could not verify the author's public issue")
         states = {"open": "Open", "closed": "Closed"}
         if issue.get("state") not in states:
             raise ValueError("Unexpected issue state")
         return states[issue["state"]]
     pr = fetch(f"{API}/repos/{repo}/pulls/{number}")
-    if (pr.get("number") != number or pr.get("user", {}).get("login", "").casefold() != OWNER
+    base = (pr.get("base") or {}).get("repo") or {}
+    if (pr.get("number") != number or pr.get("user", {}).get("login", "").casefold() != OWNER.casefold()
             or pr.get("state") not in {"open", "closed"} or type(pr.get("merged")) is not bool
-            or (pr.get("base") or {}).get("repo", {}).get("private") is not False):
+            or base.get("private") is not False or base.get("full_name", "").casefold() != repo.casefold()
+            or (record.repository_id is not None and (type(base.get("id")) is not int or base["id"] != record.repository_id))):
         raise ValueError("Could not verify the author's public pull request")
     if pr["merged"]:
         if pr["state"] != "closed":
@@ -102,7 +105,25 @@ def contribution_status(fetch, record: tuple[str, str, int]) -> str:
     return "Draft" if pr.get("draft") is True else "Open"
 
 
-def collect(fetch, *, now: dt.datetime | None = None) -> dict:
+def verified_statuses(fetch, *, allow_unavailable=False):
+    statuses = {}
+    for record in CONTRIBUTIONS:
+        try:
+            value = contribution_status(fetch, record)
+        except (RepositoryUnavailable, IdentityMismatch) as exc:
+            if not allow_unavailable:
+                raise
+            value = "Unavailable"
+        except HTTPError as exc:
+            if not allow_unavailable or exc.code not in (404, 410):
+                raise
+            exc.close()
+            value = "Unavailable"
+        statuses[contribution_url(record)] = value
+    return statuses
+
+
+def collect(fetch, *, now: dt.datetime | None = None, allow_unavailable=False) -> dict:
     now = now or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
         raise ValueError("Snapshot clock must have a timezone")
@@ -125,8 +146,7 @@ def collect(fetch, *, now: dt.datetime | None = None) -> dict:
         "fetched_at_utc": now.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
         "merged_public_prs": count(search.get("total_count")),
         "repositories": repositories,
-        "contributions": {contribution_url(record): contribution_status(fetch, record)
-                          for record in CONTRIBUTIONS},
+        "contributions": verified_statuses(fetch, allow_unavailable=allow_unavailable),
     }
     validate(data, now=now)
     return data
@@ -164,7 +184,7 @@ def validate(data: dict, *, now: dt.datetime | None = None, fresh: bool = False)
     if not isinstance(statuses, dict) or statuses.keys() != {contribution_url(r) for r in CONTRIBUTIONS}:
         raise ValueError("Unexpected external contribution")
     for record in CONTRIBUTIONS:
-        allowed = {"Open", "Closed"} if record[1] == "issue" else STATUSES
+        allowed = {"Open", "Closed", "Unavailable"} if record.kind == "issue" else STATUSES
         value = statuses[contribution_url(record)]
         if not isinstance(value, str) or value not in allowed:
             raise ValueError("Invalid external contribution status")
