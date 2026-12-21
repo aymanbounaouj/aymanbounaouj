@@ -849,6 +849,7 @@ def collaboration(index: int, status: str, *, compact=False) -> Card:
     fill, fg = {
         "Merged": ("#15382f", "#a6e9c9"), "Open": ("#31234b", "#dec5ff"),
         "Closed": ("#3a293c", "#e4bae1"), "Draft": ("#292638", "#d8cce5"),
+        "Unavailable": ("#292638", "#d8cce5"),
     }[status]
     card.parts.extend((
         panel(0, 0, w, h, 12), box(16, 12, 40, 38, "#1b1c2c", BORDER, 8),
@@ -856,7 +857,7 @@ def collaboration(index: int, status: str, *, compact=False) -> Card:
         card.text(73, 28 if not compact else 34, fit(title, title_size, 600), title_size, weight=600, fill="#d5bdff"),
         card.text(73, 49 if not compact else 61, fit(copy, copy_size), copy_size, fill=COPY),
         box(w - 269, 17 if not compact else 76, 96, 28, fill, radius=9),
-        card.text(w - 221, 36 if not compact else 95, status, 15, weight=600, fill=fg, anchor="middle"),
+        card.text(w - 221, 36 if not compact else 95, status, 15 if status != "Unavailable" else 12, weight=600, fill=fg, anchor="middle"),
         card.text(w - 50, 36 if not compact else 96, label, label_size, weight=600, anchor="end"),
         glyph("arrow", w - 39, 22 if not compact else 82, 18),
     ))

@@ -194,15 +194,12 @@ class PublicPortfolioTests(unittest.TestCase):
             (root/"portfolio.json").write_text('{"schema":0}', encoding="utf-8")
             with self.assertRaises((ValueError, KeyError)): repair_markdown(root)
 
-    def test_workflow_rechecks_after_restoration_before_publishing(self):
+    def test_workflow_runs_verified_assembly_before_publishing(self):
         workflow=(ROOT/".github/workflows/profile-live.yml").read_text(encoding="utf-8")
-        restore=workflow.index("Portfolio data unchanged: preserving approved illustrations")
-        repair=workflow.index('live_portfolio.py" --repair-markdown --output live', restore)
-        stage=workflow.index("git add -- live/activity.svg")
-        self.assertLess(restore,repair)
-        self.assertLess(repair,stage)
-        for script in ("live_profile.py","live_contributions.py","live_portfolio.py"):
-            self.assertIn(f'{script}" --verify --output live',workflow[repair:stage])
+        source=(ROOT/"scripts/live_refresh.py").read_text(encoding="utf-8")
+        self.assertLess(workflow.index("live_refresh.py assemble"), workflow.index('git add -- "${paths[@]}"'))
+        self.assertIn("verify_group(target, family, fresh=True", source)
+        self.assertIn("retained(target, family, now)", source)
 
     def test_language_report_and_chart_use_verified_bytes(self):
         from live_language_share import render
@@ -254,8 +251,9 @@ class PublicPortfolioTests(unittest.TestCase):
             validate(data)
     def test_workflow_only_writes_data_branch(self):
         workflow = (ROOT / ".github/workflows/profile-live.yml").read_text(encoding="utf-8")
-        self.assertIn('--portfolio-output "$RUNNER_TEMP/portfolio-build"', workflow)
-        self.assertIn("live/portfolio-tech.svg", workflow)
+        from live_refresh import files_for
+        self.assertIn("live_refresh.py build --family technology", workflow)
+        self.assertIn("live/portfolio-tech.svg", files_for("portfolio"))
         self.assertNotIn("git push origin HEAD:main", workflow)
 
 if __name__ == "__main__":

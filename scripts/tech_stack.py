@@ -10,7 +10,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from github_http import read_json as read_api_json, urlopen
 from xml.etree import ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -30,10 +31,7 @@ def github_json(url,token="",opener=urlopen):
              "Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
     if token:
         headers["Authorization"]="Bearer "+token
-    with opener(Request(url,headers=headers),timeout=25) as response:
-        if response.status != 200:
-            raise RuntimeError("Unexpected GitHub API status")
-        return json.load(response)
+    return read_api_json(Request(url,headers=headers), opener)
 
 def eligible(repo):
     return (isinstance(repo,dict) and repo.get("private") is False and
