@@ -136,10 +136,12 @@ class DiscoveryTests(unittest.TestCase):
         external = f"{tech.API}/repos/{tech.EXTERNAL_REPOSITORY}"
         owner, name = tech.EXTERNAL_REPOSITORY.split("/")
         api.responses[external] = {"name": name, "owner": {"login": owner}, "full_name": tech.EXTERNAL_REPOSITORY,
-                                   "visibility": "public", "private": False}
+                                   "visibility": "public", "private": False, "id": tech.EXTERNAL_REPOSITORY_ID}
+        api.responses[f"{tech.API}/repositories/{tech.EXTERNAL_REPOSITORY_ID}"] = api.responses[external]
         api.responses[f"{external}/pulls/{tech.EXTERNAL_PULL}"] = {
             "number": tech.EXTERNAL_PULL, "user": {"login": tech.OWNER}, "merged_at": STAMP,
-            "base": {"repo": {"full_name": tech.EXTERNAL_REPOSITORY}},
+            "base": {"repo": {"full_name": tech.EXTERNAL_REPOSITORY, "private": False,
+                               "id": tech.EXTERNAL_REPOSITORY_ID}},
         }
         api.responses[f"{external}/commits?per_page=1"] = [{"sha": REF}]
         path = tech.EXTERNAL_FILES[-1]
@@ -207,15 +209,14 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(data, read_json(tech.SEED))
             self.assertEqual(source, "checked-in verified snapshot")
 
-    def test_shared_publisher_refreshes_technology_before_daily_retention(self):
+    def test_shared_publisher_builds_technology_and_metadata_independently(self):
         workflow = (ROOT / ".github/workflows/profile-live.yml").read_text(encoding="utf-8")
-        hourly, daily = workflow.split("- name: Build the daily dashboard", 1)
-        self.assertIn("--technology-only", hourly)
-        self.assertIn("--previous", hourly)
-        self.assertIn("--activity-only --verify", daily)
-        staging = daily.index("git add -- cards/")
-        self.assertLess(daily.index('technology-build/"*.svg'), staging)
-        self.assertLess(daily.index('"$GITHUB_WORKSPACE/scripts/render_svg_cards.py" --dynamic-only --verify'), staging)
+        self.assertIn("build --family technology", workflow)
+        self.assertIn("build --family metadata", workflow)
+        self.assertEqual(workflow.count("continue-on-error: true"), 4)
+        self.assertLess(workflow.index("build --family technology"), workflow.index("live_refresh.py assemble"))
+        self.assertLess(workflow.index("live_refresh.py assemble"), workflow.index('git add -- "${paths[@]}"'))
+
 
 
 if __name__ == "__main__":

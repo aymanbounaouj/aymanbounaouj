@@ -11,7 +11,8 @@ import re
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from github_http import read_json as read_api_json
 from xml.etree import ElementTree as ET
 from tech_stack import OWNER, eligible
 
@@ -31,8 +32,7 @@ def github_json(url,token=""):
     hdr={"Accept":"application/vnd.github+json","User-Agent":"AymanEngineeringEvidence/1.0",
          "X-GitHub-Api-Version":"2022-11-28"}
     if token:hdr["Authorization"]="Bearer "+token
-    with urlopen(Request(url,headers=hdr),timeout=25) as response:
-        return json.load(response)
+    return read_api_json(Request(url,headers=hdr))
 
 def source_repo(name):
     if not isinstance(name,str) or not name or not all(x.isalnum() or x in "_.-" for x in name):

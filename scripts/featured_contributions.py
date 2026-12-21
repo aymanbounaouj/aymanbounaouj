@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from live_profile import OWNER
+from repository_identity import valid_id
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "data/featured-contributions.json"
@@ -20,9 +21,18 @@ COPY = re.compile(r"[A-Za-z0-9 .,'()/+_&-]+")
 # suffix so an unrelated PR with the same number cannot replace an archive.
 LEGACY = {
     ("egonex-ai/understand-anything", "pull", 794): "contribution-794",
+    ("knowifylab/understand-anything", "pull", 794): "contribution-794",
     ("owasp/cheatsheetseries", "pull", 3070): "contribution-3070",
     ("php/doc-en", "pull", 5930): "contribution-5930",
     ("owasp/cheatsheetseries", "issue", 2792): "contribution-2792",
+}
+
+
+LEGACY_IDS = {
+    (1182081931, "pull", 794): "contribution-794",
+    (162723104, "pull", 3070): "contribution-3070",
+    (190873997, "pull", 5930): "contribution-5930",
+    (162723104, "issue", 2792): "contribution-2792",
 }
 
 
@@ -34,6 +44,7 @@ class Contribution:
     comment_id: int | None
     title: str
     description: str
+    repository_id: int | None = None
 
     @property
     def url(self):
@@ -44,10 +55,13 @@ class Contribution:
     @property
     def card_name(self):
         key = (self.repository.casefold(), self.kind, self.number)
-        if key in LEGACY and (self.comment_id is None or self.comment_id == 6633108162):
-            return LEGACY[key]
+        legacy = (LEGACY_IDS.get((self.repository_id, self.kind, self.number))
+                  if self.repository_id is not None else LEGACY.get(key))
+        if legacy and (self.comment_id is None or self.comment_id == 6633108162):
+            return legacy
+        identity = self.repository_id if self.repository_id is not None else self.repository.casefold()
         digest = hashlib.sha256(
-            f"{self.repository.casefold()}/{self.kind}/{self.number}/{self.comment_id}".encode("ascii")
+            f"{identity}/{self.kind}/{self.number}/{self.comment_id}".encode("ascii")
         ).hexdigest()[:24]
         return f"contribution-{self.number}-{digest}"
 
@@ -67,8 +81,10 @@ def parse(data):
         raise ValueError("Choose exactly three featured contributions")
     result = []
     seen = set()
+    seen_ids = set()
     for entry in data["contributions"]:
-        if not isinstance(entry, dict) or set(entry) != {"url", "title", "description"}:
+        if not isinstance(entry, dict) or set(entry) not in ({"url", "title", "description"},
+                                                          {"url", "title", "description", "repository_id"}):
             raise ValueError("Unexpected featured contribution fields")
         match = URL.fullmatch(entry["url"]) if isinstance(entry["url"], str) else None
         if not match:
@@ -77,13 +93,19 @@ def parse(data):
         if (owner.casefold() == OWNER.casefold() or name in {".", ".."}
                 or (route == "pull" and comment is not None)):
             raise ValueError("Only external public upstream contributions are eligible")
+        repository_id = entry.get("repository_id")
+        if "repository_id" in entry and not valid_id(repository_id):
+            raise ValueError("Invalid stable repository ID")
         record = Contribution(f"{owner}/{name}", "pull" if route == "pull" else "issue",
                               int(number), int(comment) if comment else None,
-                              _copy(entry["title"], 80), _copy(entry["description"], 140))
+                              _copy(entry["title"], 80), _copy(entry["description"], 140), repository_id)
         key = (record.repository.casefold(), record.number)
-        if key in seen:
+        pinned_key = (repository_id, record.number)
+        if key in seen or (repository_id is not None and pinned_key in seen_ids):
             raise ValueError("Duplicate upstream contribution")
         seen.add(key)
+        if repository_id is not None:
+            seen_ids.add(pinned_key)
         result.append(record)
     if len({item.card_name for item in result}) != len(result):
         raise ValueError("Conflicting featured artwork names")

@@ -7,6 +7,9 @@ on:
       - 'security/**'
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Repeat integrity and history scanning even when main has no new commits.
+    - cron: "17 5 * * 1"
 
 permissions:
   contents: read

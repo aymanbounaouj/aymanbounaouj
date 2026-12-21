@@ -46,10 +46,11 @@ class LiveContributionsTests(unittest.TestCase):
 
     def test_live_workflow_does_not_push_main(self):
         w = (ROOT / ".github/workflows/profile-live.yml").read_text(encoding="utf-8")
-        self.assertIn("live_contributions.py --build", w)
-        self.assertIn("live_contributions.py", w)
-        self.assertIn("live/contributions.svg", w)
-        self.assertIn("live/stats.svg", w)
+        from live_refresh import files_for
+        self.assertIn("live_refresh.py build --family calendar", w)
+        self.assertIn("live/contributions.svg", files_for("calendar"))
+        self.assertIn("live/stats.svg", files_for("calendar"))
+        self.assertIn("cards/calendar.svg", files_for("calendar"))
         self.assertNotIn("git push origin HEAD:main", w)
         self.assertNotIn("pull_request_target:", w)
         self.assertIn("refs/heads/profile-live", w)
