@@ -1,30 +1,30 @@
 {
   "schema": 1,
-  "checked_on_utc": "2026-12-22",
+  "checked_on_utc": "2026-12-23",
   "families": {
     "activity": {
       "state": "verified",
-      "verified_on_utc": "2026-12-22"
+      "verified_on_utc": "2026-12-23"
     },
     "calendar": {
       "state": "verified",
-      "verified_on_utc": "2026-12-22"
+      "verified_on_utc": "2026-12-23"
     },
     "metadata": {
       "state": "verified",
-      "verified_on_utc": "2026-12-22"
+      "verified_on_utc": "2026-12-23"
     },
     "technology": {
       "state": "verified",
-      "verified_on_utc": "2026-12-22"
+      "verified_on_utc": "2026-12-23"
     },
     "portfolio": {
       "state": "verified",
-      "verified_on_utc": "2026-12-22"
+      "verified_on_utc": "2026-12-23"
     },
     "metrics": {
       "state": "verified",
-      "verified_on_utc": "2026-12-22"
+      "verified_on_utc": "2026-12-23"
     }
   }
 }
